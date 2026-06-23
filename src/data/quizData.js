@@ -129,10 +129,24 @@ export function setsForTopic(bank, topic) {
   return sets;
 }
 
+// Fisher-Yates shuffle (returns a new array; does not mutate input).
+export function shuffle(array) {
+  const a = [...array];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 // Build the active question array for a bank + topic + set index.
+// The set membership is fixed (Set 1 = first 50, etc.), but the question
+// ORDER is randomized on every call so each attempt is freshly shuffled.
+// Option order is intentionally NOT shuffled (explanations reference A/B/C/D).
 export function buildSet(bank, topic, setIndex) {
   const pool = poolForTopic(bank, topic);
-  return pool.slice(setIndex * SET_SIZE, setIndex * SET_SIZE + SET_SIZE);
+  const slice = pool.slice(setIndex * SET_SIZE, setIndex * SET_SIZE + SET_SIZE);
+  return shuffle(slice);
 }
 
 export function isBankFlashcardOnly(bank) {
