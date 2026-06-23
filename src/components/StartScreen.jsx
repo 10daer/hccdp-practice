@@ -5,7 +5,7 @@ import {
   isBankFlashcardOnly,
 } from "../data/quizData";
 
-function StartScreen({ bank, mode, topic, setIndex, best, dispatch }) {
+function StartScreen({ bank, mode, topic, setIndex, retakeMissed, best, dispatch }) {
   const topics = topicsForBank(bank);
   const sets = setsForTopic(bank, topic);
   const activeSet = sets[setIndex] || sets[0];
@@ -101,6 +101,21 @@ function StartScreen({ bank, mode, topic, setIndex, best, dispatch }) {
           </select>
         </label>
       )}
+
+      <label className="retake-toggle">
+        <input
+          type="checkbox"
+          checked={retakeMissed}
+          onChange={(e) =>
+            dispatch({ type: "setRetake", payload: e.target.checked })
+          }
+        />
+        <span className="retake-switch" aria-hidden="true" />
+        <span className="retake-label">
+          <strong>Retake missed questions</strong>
+          <small>Re-quiz the ones you miss before the next set unlocks</small>
+        </span>
+      </label>
 
       <div className="start-meta">
         <span className="pill">{activeSet ? activeSet.count : 0} questions</span>

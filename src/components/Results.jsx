@@ -8,45 +8,96 @@ function emojiFor(percent) {
   return "😞";
 }
 
-function Results({ questions, selections, mode, best, scopeKey, dispatch }) {
+function Results({
+  questions,
+  selections,
+  mode,
+  best,
+  scopeKey,
+  retakeMissed,
+  isRetakeRound,
+  hasNextSet,
+  dispatch,
+}) {
   const total = questions.length;
   let correctCount = 0;
   questions.forEach((q, i) => {
     if (isAnswerCorrect(selections[i] || [], q.correct)) correctCount += 1;
   });
+  const missedCount = total - correctCount;
   const percent = total ? Math.round((correctCount / total) * 100) : 0;
   const bestRecord = best[scopeKey];
-  const isNewBest = bestRecord && bestRecord.percent === percent && bestRecord.justSet;
+  const isNewBest =
+    bestRecord && bestRecord.percent === percent && bestRecord.justSet && !isRetakeRound;
+
+  // Gate: when retake is on and there are misses, the user must clear them
+  // before the "Next Set" option unlocks.
+  const mustRetake = retakeMissed && missedCount > 0;
+
+  const Actions = () => (
+    <div className="result-actions">
+      {mustRetake ? (
+        <button
+          className="btn btn-cta"
+          onClick={() => dispatch({ type: "retakeMissed" })}
+        >
+          Retake {missedCount} missed question{missedCount > 1 ? "s" : ""}
+        </button>
+      ) : (
+        <>
+          {hasNextSet && (
+            <button
+              className="btn btn-cta"
+              onClick={() => dispatch({ type: "nextSet" })}
+            >
+              Next Set →
+            </button>
+          )}
+          <button
+            className="btn btn-ghost"
+            onClick={() => dispatch({ type: "restart" })}
+          >
+            Restart Set
+          </button>
+        </>
+      )}
+      <button
+        className="btn btn-ghost"
+        onClick={() => dispatch({ type: "home" })}
+      >
+        Back to Menu
+      </button>
+    </div>
+  );
 
   return (
     <div className="results">
       <div className="result-card">
+        {isRetakeRound && <p className="retake-badge">🔁 Retake round</p>}
         <p className="result-emoji">{emojiFor(percent)}</p>
         <p className="result-score">
           {correctCount} / {total} correct
         </p>
         <p className="result-percent">{percent}%</p>
-        {mode === "quiz" && bestRecord && (
+        {mode === "quiz" && bestRecord && !isRetakeRound && (
           <p className="result-best">
-            {isNewBest ? "🎉 New best score!" : `Best for this set: ${bestRecord.percent}%`}
+            {isNewBest
+              ? "🎉 New best score!"
+              : `Best for this set: ${bestRecord.percent}%`}
           </p>
+        )}
+        {mustRetake && (
+          <p className="retake-note">
+            Clear the {missedCount} missed question
+            {missedCount > 1 ? "s" : ""} to unlock the next set.
+          </p>
+        )}
+        {retakeMissed && missedCount === 0 && (
+          <p className="retake-note ok">✅ All questions cleared!</p>
         )}
       </div>
 
-      <div className="result-actions">
-        <button
-          className="btn btn-cta"
-          onClick={() => dispatch({ type: "restart" })}
-        >
-          Try Again
-        </button>
-        <button
-          className="btn btn-ghost"
-          onClick={() => dispatch({ type: "home" })}
-        >
-          Back to Menu
-        </button>
-      </div>
+      <Actions />
 
       <h3 className="review-title">Answer Review</h3>
       <div className="review-list">
@@ -96,20 +147,7 @@ function Results({ questions, selections, mode, best, scopeKey, dispatch }) {
         })}
       </div>
 
-      <div className="result-actions bottom">
-        <button
-          className="btn btn-cta"
-          onClick={() => dispatch({ type: "restart" })}
-        >
-          Try Again
-        </button>
-        <button
-          className="btn btn-ghost"
-          onClick={() => dispatch({ type: "home" })}
-        >
-          Back to Menu
-        </button>
-      </div>
+      <Actions />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
   setsForTopic,
   isAnswerCorrect,
   isBankFlashcardOnly,
+  shuffle,
 } from "./data/quizData";
 
 const SECONDS_PER_QUESTION = 60;
@@ -24,6 +25,8 @@ const initialState = {
   mode: "quiz", // quiz | flashcard
   topic: "all",
   setIndex: 0,
+  retakeMissed: true, // re-quiz missed questions before next set
+  isRetakeRound: false, // is the current round a retake of missed questions?
   questions: [],
   index: 0,
   selections: {}, // questionIndex -> array of option indices
@@ -43,7 +46,8 @@ function scoreOf(questions, selections) {
 
 function applyFinish(state) {
   const best = { ...state.best };
-  if (state.mode === "quiz") {
+  // Record best only for the first full-set attempt (not retake rounds).
+  if (state.mode === "quiz" && !state.isRetakeRound) {
     const scopeKey = `quiz|${state.bank}|${state.topic}|${state.setIndex}`;
     const { percent } = scoreOf(state.questions, state.selections);
     const prev = best[scopeKey]?.percent ?? -1;
@@ -53,6 +57,13 @@ function applyFinish(state) {
     };
   }
   return { ...state, status: "finished", best };
+}
+
+// Questions from the just-finished round that were answered incorrectly.
+function missedQuestions(state) {
+  return state.questions.filter(
+    (q, i) => !isAnswerCorrect(state.selections[i] || [], q.correct)
+  );
 }
 
 function reducer(state, action) {
@@ -72,6 +83,9 @@ function reducer(state, action) {
       if (action.payload === "quiz" && isBankFlashcardOnly(state.bank)) return state;
       return { ...state, mode: action.payload };
 
+    case "setRetake":
+      return { ...state, retakeMissed: action.payload };
+
     case "setTopic":
       return { ...state, topic: action.payload, setIndex: 0 };
 
@@ -84,6 +98,39 @@ function reducer(state, action) {
       return {
         ...state,
         status: "active",
+        isRetakeRound: false,
+        questions,
+        index: 0,
+        selections: {},
+        revealed: {},
+        time: state.mode === "quiz" ? SECONDS_PER_QUESTION * questions.length : 0,
+      };
+    }
+
+    case "retakeMissed": {
+      const missed = shuffle(missedQuestions(state));
+      if (missed.length === 0) return state;
+      return {
+        ...state,
+        status: "active",
+        isRetakeRound: true,
+        questions: missed,
+        index: 0,
+        selections: {},
+        revealed: {},
+        time: state.mode === "quiz" ? SECONDS_PER_QUESTION * missed.length : 0,
+      };
+    }
+
+    case "nextSet": {
+      const nextIndex = state.setIndex + 1;
+      const questions = buildSet(state.bank, state.topic, nextIndex);
+      if (questions.length === 0) return state;
+      return {
+        ...state,
+        status: "active",
+        setIndex: nextIndex,
+        isRetakeRound: false,
         questions,
         index: 0,
         selections: {},
@@ -139,6 +186,7 @@ function reducer(state, action) {
       return {
         ...state,
         status: "active",
+        isRetakeRound: false,
         questions,
         index: 0,
         selections: {},
@@ -163,6 +211,8 @@ export default function App() {
     mode,
     topic,
     setIndex,
+    retakeMissed,
+    isRetakeRound,
     questions,
     index,
     selections,
@@ -205,7 +255,9 @@ export default function App() {
     mode === "quiz" ? true : isRevealed; // flashcard requires a reveal first
 
   const scopeKey = `quiz|${bank}|${topic}|${setIndex}`;
-  const setLabel = setsForTopic(bank, topic)[setIndex]?.label || "";
+  const allSets = setsForTopic(bank, topic);
+  const setLabel = allSets[setIndex]?.label || "";
+  const hasNextSet = setIndex + 1 < allSets.length;
 
   return (
     <div className="app">
@@ -217,6 +269,7 @@ export default function App() {
             mode={mode}
             topic={topic}
             setIndex={setIndex}
+            retakeMissed={retakeMissed}
             best={best}
             dispatch={dispatch}
           />
@@ -261,6 +314,9 @@ export default function App() {
             mode={mode}
             best={best}
             scopeKey={scopeKey}
+            retakeMissed={retakeMissed}
+            isRetakeRound={isRetakeRound}
+            hasNextSet={hasNextSet}
             dispatch={dispatch}
           />
         )}
