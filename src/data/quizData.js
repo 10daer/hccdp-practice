@@ -1,8 +1,11 @@
-import questions from "./questions.json";
+import courseQuestions from "./questions.json";
+import examQuestions from "./examQuestions.json";
+import servicesQuestions from "./servicesQuestions.json";
 
 export const SET_SIZE = 50;
+export const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-// Short, friendly labels for each module (keyed by the leading number).
+// Short labels for the course bank's numbered modules.
 const SHORT_LABELS = {
   1: "Architecture Design Methodology",
   2: "Typical Service Implementation",
@@ -20,73 +23,123 @@ const SHORT_LABELS = {
   14: "Advanced Services",
 };
 
-export const ALL_QUESTIONS = questions;
+// Two question banks. The exam bank is flashcard-only.
+export const BANKS = {
+  course: {
+    id: "course",
+    label: "Course Bank",
+    tagline: "From the 14 HCCDP course modules",
+    flashcardOnly: false,
+    questions: courseQuestions,
+  },
+  exam: {
+    id: "exam",
+    label: "Exam-Style Bank",
+    tagline: "Exam-style, scenario-based (flashcard only)",
+    flashcardOnly: true,
+    questions: examQuestions,
+  },
+  services: {
+    id: "services",
+    label: "Services & Resources",
+    tagline: "Deep dive on every service — harder, scenario-rich",
+    flashcardOnly: false,
+    questions: servicesQuestions,
+  },
+};
 
-function moduleNumber(moduleName) {
-  return parseInt(moduleName.split(".")[0], 10);
+export const BANK_LIST = Object.values(BANKS).map((b) => ({
+  id: b.id,
+  label: b.label,
+  tagline: b.tagline,
+  flashcardOnly: b.flashcardOnly,
+  count: b.questions.length,
+}));
+
+function bankQuestions(bank) {
+  return (BANKS[bank] || BANKS.course).questions;
 }
 
-// Ordered list of modules with metadata.
-export const MODULES = (() => {
-  const seen = new Map();
-  for (const q of questions) {
-    if (!seen.has(q.module)) seen.set(q.module, []);
-    seen.get(q.module).push(q);
+function moduleNumber(name) {
+  const n = parseInt(name.split(".")[0], 10);
+  return Number.isNaN(n) ? null : n;
+}
+
+// Ordered modules for a bank.
+export function modulesForBank(bank) {
+  const qs = bankQuestions(bank);
+  const order = [];
+  const counts = new Map();
+  for (const q of qs) {
+    if (!counts.has(q.module)) {
+      counts.set(q.module, 0);
+      order.push(q.module);
+    }
+    counts.set(q.module, counts.get(q.module) + 1);
   }
-  return Array.from(seen.entries())
-    .map(([name, qs]) => ({
+  let mods = order.map((name) => {
+    const num = moduleNumber(name);
+    return {
       key: name,
-      number: moduleNumber(name),
-      label: SHORT_LABELS[moduleNumber(name)] || name,
-      fullLabel: name,
-      count: qs.length,
-    }))
-    .sort((a, b) => a.number - b.number);
-})();
+      number: num,
+      label: num != null ? `${num}. ${SHORT_LABELS[num] || name}` : name,
+      count: counts.get(name),
+    };
+  });
+  // Course bank: sort numerically. Exam bank: keep authored order.
+  if (bank === "course") mods = mods.sort((a, b) => (a.number || 0) - (b.number || 0));
+  return mods;
+}
 
-// Topics shown in the dropdown: "All Topics" + every module.
-export const TOPICS = [
-  { value: "all", label: `All Topics (${questions.length} questions)`, count: questions.length },
-  ...MODULES.map((m) => ({
-    value: m.key,
-    label: `${m.number}. ${m.label} (${m.count})`,
-    count: m.count,
-  })),
-];
+// Topic dropdown entries for a bank.
+export function topicsForBank(bank) {
+  const qs = bankQuestions(bank);
+  return [
+    { value: "all", label: `All Topics (${qs.length} questions)`, count: qs.length },
+    ...modulesForBank(bank).map((m) => ({
+      value: m.key,
+      label: `${m.label} (${m.count})`,
+      count: m.count,
+    })),
+  ];
+}
 
-// Return the pool of questions for a topic value, in id order.
-export function poolForTopic(topic) {
-  const pool =
-    topic === "all" ? questions : questions.filter((q) => q.module === topic);
+// Pool of questions for a bank + topic, in id order.
+export function poolForTopic(bank, topic) {
+  const qs = bankQuestions(bank);
+  const pool = topic === "all" ? qs : qs.filter((q) => q.module === topic);
   return [...pool].sort((a, b) => a.id - b.id);
 }
 
-// Split a topic into sets of SET_SIZE. Returns set descriptors.
-export function setsForTopic(topic) {
-  const pool = poolForTopic(topic);
+// Split a topic into sets of SET_SIZE.
+export function setsForTopic(bank, topic) {
+  const pool = poolForTopic(bank, topic);
   const sets = [];
   for (let i = 0; i < pool.length; i += SET_SIZE) {
     const slice = pool.slice(i, i + SET_SIZE);
-    const setNum = sets.length + 1;
     sets.push({
       index: sets.length,
       label:
         pool.length <= SET_SIZE
           ? `All ${slice.length} questions`
-          : `Set ${setNum} · Q${i + 1}-${i + slice.length} (${slice.length})`,
+          : `Set ${sets.length + 1} · Q${i + 1}-${i + slice.length} (${slice.length})`,
       count: slice.length,
     });
   }
   return sets;
 }
 
-// Build the actual question array for a topic + set index.
-export function buildSet(topic, setIndex) {
-  const pool = poolForTopic(topic);
+// Build the active question array for a bank + topic + set index.
+export function buildSet(bank, topic, setIndex) {
+  const pool = poolForTopic(bank, topic);
   return pool.slice(setIndex * SET_SIZE, setIndex * SET_SIZE + SET_SIZE);
 }
 
-// Compare two answer arrays (arrays of option indices) for equality.
+export function isBankFlashcardOnly(bank) {
+  return !!(BANKS[bank] && BANKS[bank].flashcardOnly);
+}
+
+// Compare two answer arrays (option indices) for exact equality.
 export function isAnswerCorrect(selected, correct) {
   if (!selected || selected.length === 0) return false;
   if (selected.length !== correct.length) return false;
@@ -94,5 +147,3 @@ export function isAnswerCorrect(selected, correct) {
   const b = [...correct].sort((x, y) => x - y);
   return a.every((v, i) => v === b[i]);
 }
-
-export const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];

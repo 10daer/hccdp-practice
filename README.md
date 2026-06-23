@@ -1,6 +1,16 @@
 # HCCDP Practice
 
-A mobile-first quiz app for practising the **Huawei Cloud Certified Developer Professional (HCCDP)** curriculum. 400 multiple-choice questions across 14 modules, built with Vite + React. Visual style adapted from the "Brain Buster" reference app, redesigned mobile-first.
+A mobile-first quiz app for practising the **Huawei Cloud Certified Developer Professional (HCCDP)** curriculum, built with Vite + React. Visual style adapted from the "Brain Buster" reference app, redesigned mobile-first.
+
+## Three question banks
+
+Pick a bank on the start screen:
+
+- **Course Bank — 400 questions, 14 modules.** Drawn directly from the HCCDP course material (Architecture, Compute, Storage, Network, Database, Security, O&M, DR, Containers, etc.). Supports **both** Quiz and Flashcard modes.
+- **Exam-Style Bank — 400 questions, 13 categories.** Original exam-style / scenario-based questions written to mirror Huawei's HCCDP format (single-answer, multiple-answer, true/false, and scenario case studies) and topic blueprint for cloud migration / solution architecture. **Flashcard-only**.
+- **Services & Resources — 200 questions, 11 categories.** A harder, scenario-rich deep dive on every service and resource named across the papers — how each operates, its limits/specs, and when to choose it over alternatives. Supports **both** Quiz and Flashcard modes.
+
+> The exam-style and services banks are authored to match the real exam's *format and topic coverage*; they do not reproduce Huawei's copyrighted live exam questions verbatim.
 
 ## Two practice modes
 
@@ -57,8 +67,10 @@ hccdp-practice/
     ├── App.css            # mobile-first theme
     ├── main.jsx
     ├── data/
-    │   ├── questions.json # 400 normalized questions
-    │   └── quizData.js    # topics, set chunking, scoring helpers
+    │   ├── questions.json         # Course Bank: 400 questions (14 modules)
+    │   ├── examQuestions.json     # Exam-Style Bank: 400 questions (13 categories)
+    │   ├── servicesQuestions.json # Services & Resources: 200 questions (11 categories)
+    │   └── quizData.js            # banks, topics, set chunking, scoring helpers
     └── components/
         ├── Header.jsx
         ├── StartScreen.jsx

@@ -1,0 +1,3422 @@
+[
+  {
+    "id": 1,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Decoding the ECS flavor c7.2xlarge.2, which statement is correct?",
+    "options": [
+      "'c' = computing type, '7' = 7th generation, '2xlarge' = vCPU size, trailing '2' = 2 GiB memory per vCPU",
+      "'c' = memory-optimized, trailing '2' = 2 vCPUs",
+      "'7' = number of disks, '2xlarge' = generation",
+      "trailing '2' = 2 TB of memory total"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Flavor naming = type letter (c=computing, s=general, m=memory-optimized) + generation + specification size + memory/vCPU ratio. The trailing digit is GiB of memory per vCPU.",
+    "points": 10
+  },
+  {
+    "id": 2,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "A workload needs host-level physical isolation for compliance but still wants to run multiple ECSs you manage and reuse existing per-socket software licenses. Which option fits best?",
+    "options": [
+      "Dedicated Host (DeH)",
+      "Bare Metal Server (BMS)",
+      "A standard multi-tenant ECS",
+      "FunctionGraph"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DeH is a physical host dedicated to you that runs your ECSs with host-level isolation and supports Bring Your Own License (BYOL), unlike multi-tenant ECS. BMS gives a whole physical server but is not the 'run my own ECSs on a dedicated host' model.",
+    "points": 10
+  },
+  {
+    "id": 3,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Which scenario most justifies a Bare Metal Server (BMS) over an ECS?",
+    "options": [
+      "A core Oracle RAC database needing physical performance, no virtualization overhead, and shared EVS via SDI",
+      "A small stateless web server",
+      "A short-lived batch job",
+      "A static website"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "BMS provides physical-server performance with no virtualization overhead and, via exclusive SDI, can attach shared EVS disks for workloads like Oracle RAC.",
+    "points": 10
+  },
+  {
+    "id": 4,
+    "module": "Compute Services & Resources",
+    "type": "multiple",
+    "question": "Which statements about ECS local disks are TRUE? (Select all that apply)",
+    "options": [
+      "They offer ultra-low latency and very high IOPS",
+      "Data can be lost if the ECS is stopped (low reliability)",
+      "They are available only on certain instance types (e.g., i3, d6)",
+      "They are highly reliable across AZs"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Local disks give ultra-low latency/high IOPS but low reliability (data lost on stop) and exist only on specific instance types. They are not cross-AZ reliable—use them for cache/swap.",
+    "points": 10
+  },
+  {
+    "id": 5,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "An ECS must run a custom-built environment that rarely changes AND apply a small piece of dynamic configuration at every new launch. The recommended approach is:",
+    "options": [
+      "Bake the stable environment into a private image and inject the dynamic part via an initialization script (user data)",
+      "Put everything in a script every time",
+      "Put everything in the image and never use scripts",
+      "Use only marketplace images"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Best practice: use images for components that don't change frequently (fast startup) and scripts/user data to inject dynamic content at launch.",
+    "points": 10
+  },
+  {
+    "id": 6,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "What is the maximum size of ECS user data (initialization script), and what is advised beyond it?",
+    "options": [
+      "32 KB; store larger scripts in OBS and download/run them",
+      "1 MB; store in RDS",
+      "10 KB; store in DCS",
+      "Unlimited"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "User data is capped at 32 KB; larger scripts should be kept in OBS and downloaded/run at boot.",
+    "points": 10
+  },
+  {
+    "id": 7,
+    "module": "Compute Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: Editing the user data of an already-started ECS will re-run initialization on the running server.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "False. 'Execute once' user data runs only on the first start after purchase; editing it on a started server has no effect.",
+    "points": 10
+  },
+  {
+    "id": 8,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "You stopped an ECS to save money but the bill didn't drop to zero. The most likely reason is:",
+    "options": [
+      "Attached EVS disks and an unreleased EIP continue to be billed",
+      "Stopped ECSs always cost the same as running",
+      "Billing never stops",
+      "The region changed"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Stopping an ECS halts ECS compute billing, but undetached EVS disks and an unreleased EIP keep incurring charges.",
+    "points": 10
+  },
+  {
+    "id": 9,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Regarding the 'blast radius' and cost when sizing a fleet, which is true?",
+    "options": [
+      "Many smaller instances reduce blast radius and cost less to add capacity than fewer large ones",
+      "Fewer large instances always reduce blast radius",
+      "Instance size has no effect on blast radius",
+      "Larger instances are always cheaper to scale"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Multiple lower-spec servers have a smaller blast radius per incident and are cheaper to add incrementally than fewer high-spec servers.",
+    "points": 10
+  },
+  {
+    "id": 10,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "A deep-learning training job needs maximum GPU throughput. Which ECS family is appropriate, and how does it differ from the G series?",
+    "options": [
+      "P-series (GPU-accelerated for deep learning/scientific computing); G-series targets 3D rendering",
+      "G-series for deep learning; P-series for rendering",
+      "Disk-intensive series",
+      "Large-memory series only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GPU-accelerated P-series targets deep learning/scientific computing; the G-series targets 3D animation/graphics rendering.",
+    "points": 10
+  },
+  {
+    "id": 11,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Which mechanism ensures ECSs in a group are placed on different physical hosts to avoid a single host taking them all down?",
+    "options": [
+      "ECS group anti-affinity",
+      "A security group rule",
+      "A network ACL",
+      "An EIP"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ECS group anti-affinity forces members onto different physical hosts, improving reliability.",
+    "points": 10
+  },
+  {
+    "id": 12,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Cloud Container Engine (CCE) supports up to how many nodes in a single cluster, and what boosts its scheduling efficiency?",
+    "options": [
+      "Up to 10,000 nodes; Huawei Volcano improves scheduling efficiency ~30%",
+      "Up to 100 nodes; no scheduler",
+      "Up to 500 nodes; only default kube-scheduler",
+      "Unlimited nodes; no limits"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CCE scales to 10,000 nodes per cluster and uses Volcano for batch scheduling (~30% efficiency gain).",
+    "points": 10
+  },
+  {
+    "id": 13,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "A team wants to run containers with zero cluster management, per-second billing, and seconds-level startup. Which service fits?",
+    "options": [
+      "Cloud Container Instance (CCI) — serverless containers",
+      "CCE with self-managed nodes",
+      "ECS with Docker installed manually",
+      "BMS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CCI is a serverless container engine: no cluster to manage, billed by the second, starts in seconds, and integrates with SWR.",
+    "points": 10
+  },
+  {
+    "id": 14,
+    "module": "Compute Services & Resources",
+    "type": "multiple",
+    "question": "Which are TRUE about FunctionGraph (serverless functions)? (Select all that apply)",
+    "options": [
+      "You are billed by number of requests and execution duration",
+      "It auto-scales with concurrency without manual capacity planning",
+      "It integrates with LTS (logs) and AOM (monitoring)",
+      "You must pre-provision and manage VMs for it"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "FunctionGraph bills per request/duration, auto-scales with concurrency, and integrates with LTS and AOM. You do NOT manage VMs—that's the point of serverless.",
+    "points": 10
+  },
+  {
+    "id": 15,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Which image type are you responsible for securing, and must be created from a stopped ECS?",
+    "options": [
+      "Private image",
+      "Public image",
+      "Marketplace image",
+      "Shared image from a trusted third party"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "You create private images from your own (stopped) ECS and are responsible for their security; public images are tested/maintained by Huawei Cloud.",
+    "points": 10
+  },
+  {
+    "id": 16,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "A serverless image-processing pipeline must run only when files land in OBS. Which design is correct?",
+    "options": [
+      "An OBS event triggers a FunctionGraph function (event-driven), scaling automatically",
+      "A always-on ECS polls OBS every second",
+      "A BMS dedicated to polling",
+      "A CCE cluster kept at max size 24/7"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Event-driven serverless: OBS events trigger FunctionGraph functions that scale automatically and bill only while running—no idle compute.",
+    "points": 10
+  },
+  {
+    "id": 17,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Which statement best distinguishes ECS, BMS, and DeH?",
+    "options": [
+      "ECS = virtualized multi-tenant VM; BMS = whole dedicated physical server (no virtualization overhead); DeH = dedicated physical host on which you run your own ECSs",
+      "All three are identical",
+      "BMS is virtualized; ECS is physical",
+      "DeH is serverless"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ECS is a virtual machine on shared hosts; BMS is an entire dedicated physical server; DeH is a dedicated physical host that hosts only your ECSs (with isolation and BYOL).",
+    "points": 10
+  },
+  {
+    "id": 18,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "Why might you prefer initialization scripts over private images for frequently changing software?",
+    "options": [
+      "Scripts allow flexible, near-real-time updates and are traceable, whereas image updates are slow and incur storage cost",
+      "Scripts start faster than images for complex setups",
+      "Images can't contain an OS",
+      "Scripts require no technical skill"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Scripts update flexibly in near real time and changes are traceable; private images update slowly, cost storage, and are demanding to maintain (but start fast).",
+    "points": 10
+  },
+  {
+    "id": 19,
+    "module": "Compute Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: A BMS can be provisioned in about 5 minutes through self-service and can communicate with ECSs within VPCs.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. BMS supports ~5-minute self-service provisioning and can communicate with ECSs in VPCs; custom high-speed networks connect BMSs.",
+    "points": 10
+  },
+  {
+    "id": 20,
+    "module": "Compute Services & Resources",
+    "type": "single",
+    "question": "For Auto Scaling to launch new ECSs that are immediately functional, what should the scaling configuration provide?",
+    "options": [
+      "An image plus an initialization script so instances work on startup",
+      "Only a hostname",
+      "Only an EIP",
+      "Nothing; new instances configure themselves magically"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Image + initialization script ensures scaled-out instances are ready on startup; proper scaling limits and health checks are also required.",
+    "points": 10
+  },
+  {
+    "id": 21,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Match the reliability tiers: EVS vs OBS as stated in the material.",
+    "options": [
+      "EVS = 9 nines (99.9999999%) within a single AZ (3 copies); OBS = 12 nines (99.9999999999%) across multiple AZs",
+      "EVS = 12 nines; OBS = 9 nines",
+      "Both = 5 nines",
+      "EVS has no redundancy; OBS = 9 nines"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "EVS stores 3 copies in a single AZ (9 nines); OBS spans multiple AZs for 12 nines reliability and 99.995% availability.",
+    "points": 10
+  },
+  {
+    "id": 22,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "What is the maximum size of a single EVS disk and a single OBS object, respectively?",
+    "options": [
+      "EVS: 32 TB per disk; OBS: 48 TB per object",
+      "EVS: 48 TB; OBS: 32 TB",
+      "EVS: 16 TB; OBS: 5 TB",
+      "Both unlimited"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "EVS supports up to 32 TB per disk; OBS supports a single object of up to 48 TB with no limit on quantity/total space.",
+    "points": 10
+  },
+  {
+    "id": 23,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "A heavy-loaded database needs the highest IOPS and lowest latency disk. Which EVS type and approximate spec?",
+    "options": [
+      "Extreme SSD — up to ~128,000 IOPS, ~200 µs latency",
+      "High I/O — up to ~5,000 IOPS",
+      "General Purpose SSD — ~20,000 IOPS",
+      "Common I/O — ~1,000 IOPS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Extreme SSD delivers the top tier (~128,000 IOPS, ~1,000 MB/s, ~200 µs latency), suited to heavy databases and HPC file sharing.",
+    "points": 10
+  },
+  {
+    "id": 24,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which EVS type is the cost-effective entry level with burst performance, good for boot disks and unstable-pressure workloads?",
+    "options": [
+      "High I/O (~5,000 IOPS, ~150 MB/s, 1–3 ms)",
+      "Extreme SSD",
+      "Ultra-high I/O",
+      "General Purpose SSD"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "High I/O is entry-level (~5,000 IOPS, ~150 MB/s, 1–3 ms) with burst capability—suitable for boot disks and workloads with unstable pressure.",
+    "points": 10
+  },
+  {
+    "id": 25,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "An application needs POSIX-style shared file storage mounted by many ECSs and containers via NFS/CIFS. Which service?",
+    "options": [
+      "Scalable File Service (SFS)",
+      "OBS",
+      "EVS",
+      "Local disk"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SFS provides shared file storage over NFS/CIFS that can be mounted by many ECSs/BMSs/containers; OBS is object (API) storage and EVS is single-attach block.",
+    "points": 10
+  },
+  {
+    "id": 26,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "An autonomous-driving / EDA chip-design workload needs the highest-performance shared file system. Which SFS Turbo tier?",
+    "options": [
+      "SFS Turbo Performance (up to ~1M IOPS, up to ~200 GB/s, <1 ms)",
+      "SFS Turbo Standard",
+      "General (previous-generation) file system",
+      "OBS Archive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SFS Turbo Performance offers the highest IOPS/throughput and sub-millisecond latency for autonomous driving, AIGC, and chip-design EDA.",
+    "points": 10
+  },
+  {
+    "id": 27,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which OBS storage class requires data to be RESTORED before retrieval and is the cheapest for rarely accessed, must-keep data?",
+    "options": [
+      "Archive",
+      "Infrequent Access",
+      "Standard",
+      "Extreme SSD"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "OBS Archive is cheapest for rarely accessed data that can't be discarded but must be restored before retrieval (unless direct reading is enabled).",
+    "points": 10
+  },
+  {
+    "id": 28,
+    "module": "Storage Services & Resources",
+    "type": "multiple",
+    "question": "Which are valid ways to retrieve an OBS Archive object? (Select all that apply)",
+    "options": [
+      "Restore it (creating a temporary Standard copy), then download",
+      "Enable direct reading so it can be downloaded without restore",
+      "Expedited (1–5 min) or Standard (3–5 hr) restore",
+      "It can never be retrieved"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Archive objects can be restored (Expedited 1–5 min or Standard 3–5 hr, creating a Standard copy) or downloaded directly if direct reading is enabled; retrieval is billed.",
+    "points": 10
+  },
+  {
+    "id": 29,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "To minimize OBS cost while keeping recently uploaded data hot and old data cheap automatically, you should:",
+    "options": [
+      "Configure object lifecycle policies to transition objects Standard → Infrequent Access → Archive",
+      "Disable versioning",
+      "Enable direct reading on every bucket",
+      "Store everything in Standard forever"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Lifecycle policies automatically transition objects to cheaper classes over time, the recommended cost-optimization for OBS.",
+    "points": 10
+  },
+  {
+    "id": 30,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which OBS feature lets you grant temporary, time-limited access to a private object without changing its ACL?",
+    "options": [
+      "A signed (pre-signed) URL valid for a period while the signing AK/SK remain valid",
+      "Public read/write on the bucket",
+      "A network ACL",
+      "A security group rule"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A signed URL grants temporary access for a validity period; it works only while the AK/SK used to sign it are valid—no ACL change needed.",
+    "points": 10
+  },
+  {
+    "id": 31,
+    "module": "Storage Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: With OBS versioning enabled, deleting an object inserts a delete marker but the object remains recoverable.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Versioning inserts a delete marker on deletion; prior versions remain recoverable (and their storage is billed).",
+    "points": 10
+  },
+  {
+    "id": 32,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "To avoid hot partitions and improve OBS performance under high request rates, the material advises:",
+    "options": [
+      "Use random prefixes for object names",
+      "Use sequential timestamp prefixes",
+      "Use a single identical prefix",
+      "Disable multipart upload"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Random object-name prefixes spread requests across partitions, avoiding hot partitions; OBS offers ~10 ms latency with high concurrency.",
+    "points": 10
+  },
+  {
+    "id": 33,
+    "module": "Storage Services & Resources",
+    "type": "multiple",
+    "question": "What are the four OBS billing items? (Select all that apply)",
+    "options": [
+      "Storage",
+      "Traffic",
+      "Requests",
+      "Data retrieval"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "OBS bills on storage, traffic, requests, and data retrieval. Inbound traffic and same-region outbound are free; OBS→CDN has discounts.",
+    "points": 10
+  },
+  {
+    "id": 34,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "600 TB must move to OBS but the WAN would take months. Which service performs offline transfer via physical media?",
+    "options": [
+      "Data Express Service (DES)",
+      "Cloud Backup and Recovery (CBR)",
+      "SDRS",
+      "CSG"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DES ships data to the cloud on physical media (e.g., external disks), bypassing slow WAN for massive datasets.",
+    "points": 10
+  },
+  {
+    "id": 35,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which service provides cross-AZ disaster recovery with ZERO RPO based on synchronous replication?",
+    "options": [
+      "Storage Disaster Recovery Service (SDRS)",
+      "CBR",
+      "DES",
+      "OBS lifecycle"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SDRS delivers cross-AZ DR with zero RPO via synchronous data replication.",
+    "points": 10
+  },
+  {
+    "id": 36,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which service backs up ECSs and EVS disks (stored in OBS) and supports cross-region copies for protection?",
+    "options": [
+      "Cloud Backup and Recovery (CBR)",
+      "SFS Turbo",
+      "DES",
+      "CSG"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CBR backs up ECSs and EVS disks to OBS and supports restore and cross-region copies.",
+    "points": 10
+  },
+  {
+    "id": 37,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "OBS cross-region replication is described as:",
+    "options": [
+      "Automatic, asynchronous replication across regions; cross-account replication is NOT supported",
+      "Synchronous and cross-account",
+      "Manual copy only",
+      "Unsupported"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "OBS cross-region replication is automatic and asynchronous; cross-account replication is not supported.",
+    "points": 10
+  },
+  {
+    "id": 38,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "Which statement about access to each storage type is correct?",
+    "options": [
+      "OBS is reachable via API/Internet (with permissions); EVS must be attached to a server; SFS must be mounted",
+      "All three are reachable directly from the Internet",
+      "OBS must be attached like a disk",
+      "EVS is accessed via REST API over the Internet"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "OBS is API/Internet accessible (with permissions); EVS is block storage attached to a server; SFS is a file system mounted to servers.",
+    "points": 10
+  },
+  {
+    "id": 39,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "A media-rendering farm needs a large, low-cost shared file system with high throughput across many nodes. Best fit?",
+    "options": [
+      "SFS / SFS Turbo (shared file storage)",
+      "EVS attached to one node",
+      "Local disk",
+      "OBS Archive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Shared file workloads (rendering, content management, AI training) suit SFS/SFS Turbo, which many nodes mount simultaneously.",
+    "points": 10
+  },
+  {
+    "id": 40,
+    "module": "Storage Services & Resources",
+    "type": "single",
+    "question": "An auditor flags OBS over-budget. Which action does NOT reduce storage cost?",
+    "options": [
+      "Enabling direct reading on all Archive buckets",
+      "Configuring lifecycle transitions to cheaper classes",
+      "Deleting stale historical versions",
+      "Moving cold data to Infrequent Access/Archive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Lifecycle transitions, deleting stale versions, and tiering cold data cut cost. Enabling direct reading doesn't reduce storage cost (it changes retrieval behavior/cost).",
+    "points": 10
+  },
+  {
+    "id": 41,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "In a /24 subnet (192.168.0.0/24), how many IP addresses are reserved by the system and which are they?",
+    "options": [
+      "5: network (.0), gateway (.1), system interface (.253), DHCP (.254), broadcast (.255)",
+      "2: network and broadcast",
+      "3: gateway, DHCP, broadcast",
+      "0: all usable"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Every subnet reserves 5 IPs: .0 network, .1 gateway, .253 system interface, .254 DHCP, .255 broadcast.",
+    "points": 10
+  },
+  {
+    "id": 42,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "The VPC CIDR 192.168.0.0/22 provides 1,024 addresses. How many /24 subnets can it hold?",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "/22 = 1,024 addresses = four /24 blocks, so up to four /24 subnets.",
+    "points": 10
+  },
+  {
+    "id": 43,
+    "module": "Network Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: By default, two VPCs in the same region can communicate over a private network without any extra configuration.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "False. VPCs are isolated by default—even in the same region—and require peering, an enterprise router, etc. (Subnets within ONE VPC can communicate by default.)",
+    "points": 10
+  },
+  {
+    "id": 44,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "How many route tables can a single subnet be associated with?",
+    "options": [
+      "Exactly one",
+      "Up to three",
+      "Unlimited",
+      "Two"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A subnet can be associated with only one route table; a route table, however, can serve multiple subnets.",
+    "points": 10
+  },
+  {
+    "id": 45,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Compare security groups and network ACLs precisely.",
+    "options": [
+      "Security group: stateful, protects ECSs, 3-tuple; Network ACL: stateful, protects subnets, 5-tuple",
+      "Security group protects subnets; ACL protects ECSs",
+      "Both are stateless",
+      "Security group uses 5-tuple; ACL uses 3-tuple"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Security groups are stateful, protect ECSs, and filter on 3-tuple (protocol, port, peer IP). Network ACLs are stateful, protect subnets, and filter on 5-tuple.",
+    "points": 10
+  },
+  {
+    "id": 46,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "What does the DEFAULT security group do, and the DEFAULT network ACL?",
+    "options": [
+      "Default security group allows all outbound and denies all inbound; default network ACL denies all inbound and outbound",
+      "Both allow everything",
+      "Both deny everything",
+      "Default security group denies all; default ACL allows all"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The default security group permits outbound and blocks inbound; a default network ACL denies all traffic both directions until rules are added.",
+    "points": 10
+  },
+  {
+    "id": 47,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Servers on a private subnet must reach the Internet for updates but must NOT be reachable from the Internet. Best design?",
+    "options": [
+      "Public NAT gateway with an SNAT rule",
+      "Bind an EIP to each server",
+      "DNAT for every server",
+      "Open the security group to 0.0.0.0/0 inbound"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SNAT via a public NAT gateway gives outbound Internet access while hiding private IPs and accepting no inbound connections.",
+    "points": 10
+  },
+  {
+    "id": 48,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Which NAT capability lets servers across AZs in a VPC share one EIP to PROVIDE Internet-accessible services via IP/port mapping?",
+    "options": [
+      "DNAT (Destination NAT)",
+      "SNAT",
+      "VPC peering",
+      "Reverse DNS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DNAT maps an EIP/port to backend servers (even across AZs) so they can be reached from the Internet; in many cases ELB is preferred over DNAT.",
+    "points": 10
+  },
+  {
+    "id": 49,
+    "module": "Network Services & Resources",
+    "type": "multiple",
+    "question": "Which constraints apply to VPC peering? (Select all that apply)",
+    "options": [
+      "Peered VPCs cannot be in different regions",
+      "Connected CIDR blocks cannot overlap",
+      "Only one peering connection between the same two VPCs at a time",
+      "Peering works across regions"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "VPC peering can cross accounts/projects but NOT regions, CIDRs must not overlap, and only one peering exists between the same two VPCs. Cross-region needs Cloud Connect/Enterprise Router.",
+    "points": 10
+  },
+  {
+    "id": 50,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Fully meshing 4 VPCs with peering requires how many connections and how many routes, versus using an Enterprise Router?",
+    "options": [
+      "6 peerings and 12 routes vs. an enterprise router that auto-learns CIDRs via BGP",
+      "3 peerings and 3 routes",
+      "12 peerings and 6 routes",
+      "1 peering total"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Four VPCs fully meshed need 6 peerings and 12 routes; an enterprise router hub auto-learns CIDRs via BGP, drastically simplifying this.",
+    "points": 10
+  },
+  {
+    "id": 51,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "A consumer VPC must reach ONLY a specific service in a provider VPC (exposing just a port), even with overlapping CIDRs. Which service?",
+    "options": [
+      "VPC Endpoint (VPCEP)",
+      "VPC Peering",
+      "Cloud Connect",
+      "Direct Connect"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "VPCEP exposes only a specific endpoint service/port (not all resources), supports overlapping CIDRs, and requests flow one-way from endpoint to endpoint service.",
+    "points": 10
+  },
+  {
+    "id": 52,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Which statement contrasts VPC Peering and VPC Endpoint correctly?",
+    "options": [
+      "Peering exposes all resources in the VPC and forbids overlapping CIDRs; VPCEP exposes only a specific service and allows overlapping CIDRs",
+      "VPCEP exposes all resources; peering exposes one port",
+      "Both require overlapping CIDRs",
+      "Both expose only one port"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Peering = full network-wide access, no CIDR overlap. VPCEP = access to one service/port only, CIDR overlap allowed, one-directional initiation.",
+    "points": 10
+  },
+  {
+    "id": 53,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "An on-premises data center needs a stable, low-latency, compliant PRIVATE link to Huawei Cloud (not over the Internet). Which service?",
+    "options": [
+      "Direct Connect",
+      "IPsec VPN",
+      "VPC Peering",
+      "Cloud Connect"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Direct Connect provides a dedicated private connection with low latency/jitter and better compliance than Internet-based VPN.",
+    "points": 10
+  },
+  {
+    "id": 54,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Which is TRUE comparing VPN and Direct Connect?",
+    "options": [
+      "VPN runs over the public Internet (encrypted, out-of-the-box); Direct Connect is a private dedicated link (better compliance/latency, carrier provisioning time)",
+      "VPN is private; Direct Connect is public",
+      "Both are private",
+      "Direct Connect is instant; VPN takes weeks"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "VPN: public-network IPsec tunnels, usable out of the box. Direct Connect: dedicated private link, superior latency/compliance, but provisioning depends on the carrier.",
+    "points": 10
+  },
+  {
+    "id": 55,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "VPCs in different regions must interconnect over a private, compliant network. Which service?",
+    "options": [
+      "Cloud Connect",
+      "VPC Peering",
+      "VPC Endpoint",
+      "Security groups"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cloud Connect builds private cross-region connectivity between VPCs (peering cannot cross regions).",
+    "points": 10
+  },
+  {
+    "id": 56,
+    "module": "Network Services & Resources",
+    "type": "multiple",
+    "question": "Which are default Cloud Connect constraints? (Select all that apply)",
+    "options": [
+      "Up to ~6 network instances per region by default",
+      "Up to ~6 regions per cloud connection by default",
+      "A VPC can be loaded to only one cloud connection",
+      "No limits at all"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Defaults: ~6 network instances per region, ~6 regions per connection, a VPC loads to only one cloud connection, and up to 50 CIDRs per network instance.",
+    "points": 10
+  },
+  {
+    "id": 57,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Which protocol does Enterprise Router use to learn routes and switch between connections for high availability?",
+    "options": [
+      "BGP",
+      "OSPF",
+      "RIP",
+      "STP"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Enterprise Router uses BGP to learn routes and dynamically select/switch connections (e.g., VPN backing up Direct Connect).",
+    "points": 10
+  },
+  {
+    "id": 58,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "An active/standby ECS pair must share one IP that fails over automatically. Which resource?",
+    "options": [
+      "A virtual IP address bound to the primary NIC, moved to the standby on failure",
+      "An EIP shared by both at once",
+      "A second subnet",
+      "A network ACL"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A virtual IP (assigned from the subnet, bound to the primary NIC) is unbound from the failed active ECS and bound to the standby for switchover.",
+    "points": 10
+  },
+  {
+    "id": 59,
+    "module": "Network Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: The primary network interface (NIC) of an ECS can be detached from the instance.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "False. The primary NIC cannot be detached; extended NICs can be transferred across ECSs in the same VPC.",
+    "points": 10
+  },
+  {
+    "id": 60,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "Which ELB load-balancing algorithm sends requests to backends in proportion to assigned weights?",
+    "options": [
+      "Weighted round robin",
+      "Source IP hash",
+      "Weighted least connections",
+      "Random"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Weighted round robin distributes by weight; weighted least connections accounts for active connections; source IP hash pins a client to a backend.",
+    "points": 10
+  },
+  {
+    "id": 61,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "For ELB to safely round-robin across stateless backends, what is required of an HTTP health check to mark a backend healthy?",
+    "options": [
+      "The health-check page returns a 2xx (e.g., 200) code; servers should be stateless",
+      "Any response, including 5xx",
+      "A timeout",
+      "Servers must be stateful"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A 2xx response marks a backend healthy; consecutive failures/timeouts mark it unhealthy. Effective load balancing also requires stateless servers.",
+    "points": 10
+  },
+  {
+    "id": 62,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "ELB distributes traffic within which scope, and what is used for cross-region distribution?",
+    "options": [
+      "Within a region; DNS-based policies (e.g., geographic routing) handle cross-region",
+      "Globally by default",
+      "Within one subnet only",
+      "Across all clouds automatically"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ELB balances within a region; cross-region distribution uses DNS resolution policies (geographic/weighted/ISP-based).",
+    "points": 10
+  },
+  {
+    "id": 63,
+    "module": "Network Services & Resources",
+    "type": "single",
+    "question": "ECSs in a VPC must resolve each other by name without exposing records to the Internet, so IP changes don't break callers. Use:",
+    "options": [
+      "Private DNS resolution within the VPC",
+      "Public DNS only",
+      "Hard-coded IPs",
+      "A NAT gateway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Private DNS maps names to private IPs inside VPCs; if an IP changes you only update the record set, and records aren't exposed publicly.",
+    "points": 10
+  },
+  {
+    "id": 64,
+    "module": "Network Services & Resources",
+    "type": "multiple",
+    "question": "Which network components are FREE vs CHARGED per the material? (Select all that are charged)",
+    "options": [
+      "VPN gateways",
+      "NAT gateways",
+      "VPC endpoints",
+      "Basic VPC/subnet/route tables"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Main VPC components (VPC, subnets, route tables, security groups) are free; VPN gateways, NAT gateways, and VPC endpoints are charged (NAT is billed daily).",
+    "points": 10
+  },
+  {
+    "id": 65,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which RDS engines are offered, and in which deployment modes?",
+    "options": [
+      "MySQL, PostgreSQL, SQL Server, MariaDB; single or primary/standby",
+      "Only MySQL; single only",
+      "Only Oracle; cluster only",
+      "MongoDB and Cassandra; replica set only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "RDS provides MySQL, PostgreSQL, SQL Server, and MariaDB in single or primary/standby modes, with HA, backup/restore, and elastic scaling.",
+    "points": 10
+  },
+  {
+    "id": 66,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "How does RDS achieve high availability and roughly how fast is failover?",
+    "options": [
+      "Primary/standby across AZs; failover within seconds if the primary fails",
+      "Single node with manual restore over hours",
+      "By storing everything in OBS only",
+      "By disabling backups"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "RDS HA uses cross-AZ primary/standby; on primary failure, workloads switch to the standby within seconds with no service interruption during maintenance.",
+    "points": 10
+  },
+  {
+    "id": 67,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "How many read replicas does an RDS DB instance generally support, and what are they used for?",
+    "options": [
+      "Generally 5–10 read replicas to offload read traffic (cross-AZ in a region)",
+      "Exactly 1, for writes",
+      "Up to 100, for backups",
+      "None"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An RDS instance generally supports 5–10 read replicas (varies by engine) to reduce read pressure; replicas can be cross-AZ in a region.",
+    "points": 10
+  },
+  {
+    "id": 68,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "What is GaussDB and a key capability cited?",
+    "options": [
+      "An enterprise-grade distributed relational DB (openGauss-based) with HTAP, strong consistency, cross-AZ no-data-loss, up to 4 PB and 1,000+ compute nodes",
+      "A MongoDB-compatible NoSQL DB",
+      "An object storage service",
+      "A message queue"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GaussDB is Huawei's distributed relational DB (openGauss) featuring HTAP, strong distributed-transaction consistency, intra-city cross-AZ with no data loss, up to 4 PB and 1,000+ nodes.",
+    "points": 10
+  },
+  {
+    "id": 69,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which service is a MySQL-compatible middleware that performs database/table sharding using RDS as the storage engine?",
+    "options": [
+      "Distributed Database Middleware (DDM)",
+      "DRS",
+      "DDS",
+      "UGO"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DDM is MySQL-compatible middleware using RDS as the storage engine, providing sharding (vertical/horizontal), auto scaling, and HA.",
+    "points": 10
+  },
+  {
+    "id": 70,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "In DDM, what is the difference between vertical and horizontal sharding?",
+    "options": [
+      "Vertical splits by domain (e.g., orders vs members into separate shards); horizontal splits one table by data volume (e.g., by user ID or time range)",
+      "They are identical",
+      "Vertical replicates; horizontal caches",
+      "Horizontal splits by domain; vertical by rows"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Vertical sharding separates by business domain; horizontal sharding splits a single large table across shards by a key (user ID, time range). DDM offers 14 sharding functions.",
+    "points": 10
+  },
+  {
+    "id": 71,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "DDM read/write splitting is suitable for which workload, and what caveat applies?",
+    "options": [
+      "Read-intensive, time-insensitive queries; replica reads can be slightly stale (weak consistency)",
+      "Write-heavy with strong-consistency reads",
+      "Only single-row lookups",
+      "It requires rewriting the application"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Read/write splitting offloads reads to replicas (needs no app change) but replica reads may lag slightly, so it fits read-intensive, time-insensitive queries.",
+    "points": 10
+  },
+  {
+    "id": 72,
+    "module": "Database Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: DDM SQL-engine nodes are stateless and can be scaled up or out, and the underlying RDS can also scale.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. DDM SQL-engine nodes are stateless (scale up/out) and the backing RDS instances scale too.",
+    "points": 10
+  },
+  {
+    "id": 73,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which service is 100% compatible with the MongoDB protocol for document data?",
+    "options": [
+      "Document Database Service (DDS)",
+      "RDS for MySQL",
+      "GaussDB(DWS)",
+      "DCS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DDS is 100% MongoDB-protocol compatible; a replica set has three nodes (primary + secondaries).",
+    "points": 10
+  },
+  {
+    "id": 74,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "GeminiDB is best described as:",
+    "options": [
+      "A distributed multi-model NoSQL DB with decoupled compute/storage, compatible with Cassandra, MongoDB, Redis, and InfluxDB APIs",
+      "A single-engine MySQL service",
+      "An object store",
+      "A CDN"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GeminiDB is a distributed, multi-model NoSQL service (decoupled compute/storage) compatible with Cassandra/MongoDB/Redis/InfluxDB APIs.",
+    "points": 10
+  },
+  {
+    "id": 75,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "How does GeminiDB add compute nodes without copying data, unlike open-source Redis scaling?",
+    "options": [
+      "Decoupled compute/storage: new nodes share data files; new instance builds via compaction, old reclaims junk via GC",
+      "It copies all data to the new node",
+      "It stops the database during scaling",
+      "It deletes old data"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "With decoupled compute/storage, added GeminiDB nodes share data files (no copy); the new instance constructs data via compaction while the old reclaims junk via compaction/GC.",
+    "points": 10
+  },
+  {
+    "id": 76,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Compared with open-source Redis, GeminiDB Redis API offers which advantage on consistency?",
+    "options": [
+      "Three copies in shared storage with strong consistency and all compute nodes writable (no dirty reads across nodes)",
+      "Asynchronous master/slave only, with possible stale reads",
+      "No replication",
+      "Read-only nodes only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GeminiDB Redis API flushes to disk with three copies in distributed shared storage, strong consistency, and all nodes writable—avoiding the open-source Redis stale-read risk.",
+    "points": 10
+  },
+  {
+    "id": 77,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which caching strategy writes to both cache and database on every write, reads only from cache, but penalizes every write?",
+    "options": [
+      "Write-Through",
+      "Lazy Loading",
+      "Cache-aside-on-miss only",
+      "No caching"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Write-Through writes to cache and DB together and reads from cache (consistent, fast reads) but every write incurs a penalty and high cache overhead.",
+    "points": 10
+  },
+  {
+    "id": 78,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which caching strategy populates the cache only on a miss and writes directly to the DB, risking some dirty data?",
+    "options": [
+      "Lazy Loading",
+      "Write-Through",
+      "Write-behind only",
+      "No caching"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Lazy Loading reads cache first; on a miss it reads the DB and populates the cache, writing directly to the DB. Only needed data is cached but misses cost latency and dirty data can occur.",
+    "points": 10
+  },
+  {
+    "id": 79,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "To reduce high-concurrency read pressure on a single-service database, which service is recommended?",
+    "options": [
+      "Distributed Cache Service (DCS), an in-memory Redis-compatible cache",
+      "EVS",
+      "CDN",
+      "DDM only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DCS (Redis-compatible in-memory cache) absorbs high-concurrency reads, reducing database load.",
+    "points": 10
+  },
+  {
+    "id": 80,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "An on-prem Oracle DB must move to GaussDB with schema/SQL differences. Which tool chain is correct?",
+    "options": [
+      "UGO converts schema/SQL, then DRS migrates and verifies the data",
+      "DRS converts schema; UGO moves data",
+      "SMS handles both",
+      "OMS handles both"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "UGO handles heterogeneous schema/SQL conversion; DRS performs the data migration and verification.",
+    "points": 10
+  },
+  {
+    "id": 81,
+    "module": "Database Services & Resources",
+    "type": "multiple",
+    "question": "Which reliability features does DRS provide for migration/synchronization? (Select all that apply)",
+    "options": [
+      "Automatic reconnection after network/DB switchover",
+      "Resumable transfer (marks log position for replay)",
+      "Workload switch to a new VM with unchanged IP if the DRS VM fails",
+      "It deletes the source DB after each run"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "DRS auto-reconnects, resumes from the marked log position with no data loss, and fails over to a new VM (same IP). It does not delete the source.",
+    "points": 10
+  },
+  {
+    "id": 82,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "What distinguishes DRS migration from DRS synchronization?",
+    "options": [
+      "Migration moves a whole database to a new platform; synchronization is continuous real-time flow of key data between services",
+      "They are identical",
+      "Migration is continuous; synchronization is one-time",
+      "Synchronization deletes the source"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Migration relocates an entire database; synchronization continuously flows selected data between systems (e.g., to reporting/warehouse) in real time.",
+    "points": 10
+  },
+  {
+    "id": 83,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "For near-zero RPO at cutover, how should DRS be configured?",
+    "options": [
+      "Full migration plus continuous incremental sync until a brief final cutover",
+      "A single nightly export",
+      "No replication",
+      "Monthly backups"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Continuous incremental sync keeps the target current until a short final cutover, minimizing data loss (near-zero RPO).",
+    "points": 10
+  },
+  {
+    "id": 84,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which is the correct guidance on relational vs NoSQL for transactions and consistency?",
+    "options": [
+      "Relational: strong consistency and good transaction support; NoSQL: limited/no transactions, consistency depends on configuration",
+      "NoSQL has stronger transactions than relational",
+      "Both lack transactions",
+      "Relational cannot ensure consistency"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Relational DBs offer strong consistency and good transaction support; NoSQL generally lacks transactions, with consistency depending on configuration (strong or eventual).",
+    "points": 10
+  },
+  {
+    "id": 85,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "A flash-sale platform needs to limit one purchase per user, high concurrency, consistency, and post-event analytics. Which combination is most appropriate?",
+    "options": [
+      "DCS for hot inventory/locking + RDS/GaussDB for consistent transactions + GaussDB(DWS)/analytics for summaries",
+      "Only a single-node RDS",
+      "OBS Archive for transactions",
+      "EVS local disk for inventory"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Caching (DCS) absorbs concurrency and hot keys, a consistent transactional DB (RDS/GaussDB) enforces per-user limits, and analytics (DWS) produces post-event summaries.",
+    "points": 10
+  },
+  {
+    "id": 86,
+    "module": "Database Services & Resources",
+    "type": "single",
+    "question": "Which service intelligently audits databases, detects SQL injection, and flags high-risk operations (out-of-path, agent-based)?",
+    "options": [
+      "Database Security Service (DBSS)",
+      "DCS",
+      "DDM",
+      "UGO"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DBSS audits databases out-of-path via an agent, detecting SQL injection and high-risk operations using ML/big-data analytics.",
+    "points": 10
+  },
+  {
+    "id": 87,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Under the Huawei Cloud Shared Responsibility Model, who handles what?",
+    "options": [
+      "Huawei Cloud = security OF the cloud (infrastructure/services); tenant = security IN the cloud (configs, data, identities)",
+      "Huawei Cloud handles everything",
+      "Tenant handles physical data centers",
+      "Neither is responsible"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Huawei Cloud secures the underlying cloud (infrastructure/platform); tenants secure their use of it (custom configs, data encryption, IAM).",
+    "points": 10
+  },
+  {
+    "id": 88,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "WAF and AAD defend against different threats. Which mapping is correct?",
+    "options": [
+      "AAD defends DDoS floods (SYN/NTP/ACK); WAF defends web attacks (SQL injection, XSS, web shells)",
+      "WAF defends DDoS; AAD defends SQL injection",
+      "Both defend only DDoS",
+      "Both defend only web attacks"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "AAD scrubs DDoS/flood attacks; WAF inspects web traffic for application attacks like SQL injection, XSS, and web shells.",
+    "points": 10
+  },
+  {
+    "id": 89,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "When AAD and WAF are combined, what is the correct traffic order?",
+    "options": [
+      "Client → AAD (scrub DDoS) → WAF (block web attacks) → origin server",
+      "Client → WAF → AAD → origin",
+      "Client → origin directly",
+      "Client → origin → WAF → AAD"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Traffic hits AAD first (DDoS scrubbing), then WAF (web-attack filtering), then the origin—two layers of protection.",
+    "points": 10
+  },
+  {
+    "id": 90,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "A SYN flood is which type of DDoS attack, and what does Anti-DDoS Basic provide free?",
+    "options": [
+      "Transport-layer attack; Anti-DDoS Basic gives 2 Gbit/s free (max 5 Gbit/s)",
+      "Application-layer; 100 Gbit/s free",
+      "Network-layer; no free protection",
+      "Session-layer; unlimited free"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SYN flood is a transport-layer DDoS. Anti-DDoS Basic provides 2 Gbit/s free defense (max 5 Gbit/s); beyond capacity a blackhole policy blocks access.",
+    "points": 10
+  },
+  {
+    "id": 91,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "After WAF is connected, why is the origin server's IP hidden from clients?",
+    "options": [
+      "WAF terminates client traffic and uses back-to-source IPs to forward to the origin, so clients see WAF's IPs",
+      "Clients connect directly to the origin",
+      "The origin uses a private DNS only",
+      "Security groups encrypt the IP"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Clients resolve to WAF; WAF filters then forwards to the origin via back-to-source IPs, keeping the origin IP invisible.",
+    "points": 10
+  },
+  {
+    "id": 92,
+    "module": "Security Services & Resources",
+    "type": "multiple",
+    "question": "Which are functions of Host Security Service (HSS)? (Select all that apply)",
+    "options": [
+      "Asset management",
+      "Vulnerability and intrusion detection",
+      "Web Tamper Protection (WTP)",
+      "CC attack protection at the web layer"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "HSS covers asset management, vulnerability/intrusion detection, and WTP (server/container security). CC attack protection is a WAF feature.",
+    "points": 10
+  },
+  {
+    "id": 93,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "How many characters are in an IAM Access Key (AK) and Secret Key (SK), and what are they used for?",
+    "options": [
+      "AK 20 chars, SK 40 chars; used for API access only",
+      "AK 40, SK 20; console login",
+      "AK 10, SK 10; database access",
+      "AK 32, SK 64; server login"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Each IAM user can create two AK/SK pairs (AK 20 chars, SK 40 chars), used only for API access.",
+    "points": 10
+  },
+  {
+    "id": 94,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "In the IAM authorization evaluation, what is the precedence of Deny vs Allow?",
+    "options": [
+      "An explicit Deny always overrides Allow; with no Deny and an Allow, the result is Allow; otherwise default Deny",
+      "Allow overrides Deny",
+      "First rule wins regardless",
+      "Random"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Evaluation: any Deny → Deny; else if an Allow exists → Allow; else default Deny.",
+    "points": 10
+  },
+  {
+    "id": 95,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "A Python app on an ECS must read OBS without embedding long-term keys. Best practice?",
+    "options": [
+      "Create an IAM agency with OBS permissions and attach it to the ECS (no static AK/SK on the host)",
+      "Hard-code the root account password",
+      "Make the bucket public read/write",
+      "Disable IAM"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An IAM agency attached to the ECS grants temporary, scoped OBS access without storing static AK/SK on the instance.",
+    "points": 10
+  },
+  {
+    "id": 96,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Which is TRUE about IAM agencies?",
+    "options": [
+      "They have no static credentials and inherit permissions from attached policies; they delegate to services, other accounts, or third-party IdPs",
+      "They are permanent access keys",
+      "They manage server logins",
+      "They store passwords in plaintext"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Agencies are credential-less roles that inherit attached-policy permissions and delegate access to Huawei Cloud services, other accounts, or federated IdPs.",
+    "points": 10
+  },
+  {
+    "id": 97,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "What does IAM NOT manage?",
+    "options": [
+      "Server logins, database access, and application credentials",
+      "Access to Huawei Cloud services",
+      "Cloud service authorization",
+      "Identity authentication to the console/API"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "IAM controls access to Huawei Cloud services only; it does not manage OS logins, DB access, or in-app credentials (use CBH, DB auth, DEW/CSMS for those).",
+    "points": 10
+  },
+  {
+    "id": 98,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Identity federation in IAM supports which standards for SSO?",
+    "options": [
+      "SAML 2.0 and OpenID Connect (OIDC)",
+      "FTP and SMTP",
+      "SNMP and ICMP",
+      "LDAP only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "IAM federates with IdPs compatible with SAML 2.0 and OIDC, enabling enterprise SSO into Huawei Cloud.",
+    "points": 10
+  },
+  {
+    "id": 99,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "In envelope encryption (DEW), what encrypts the Data Encryption Key (DEK)?",
+    "options": [
+      "The Customer Master Key (CMK), which can only be used inside DEW",
+      "Another DEK",
+      "The IAM password",
+      "Nothing; the DEK is stored in plaintext"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Envelope encryption: the CMK (usable only in DEW) encrypts the DEK; ciphertext and encrypted DEK are stored together, limiting the impact of a lost DEK.",
+    "points": 10
+  },
+  {
+    "id": 100,
+    "module": "Security Services & Resources",
+    "type": "multiple",
+    "question": "Which components are part of Data Encryption Workshop (DEW)? (Select all that apply)",
+    "options": [
+      "Key Management Service (KMS)",
+      "Cloud Secret Management Service (CSMS)",
+      "Key Pair Service (KPS) and Dedicated HSM",
+      "Web Application Firewall (WAF)"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "DEW = KMS + CSMS + KPS + Dedicated HSM. WAF is a separate application-security service.",
+    "points": 10
+  },
+  {
+    "id": 101,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "To eliminate database/server passwords from code and build a 'keyless' architecture, which DEW component is used with IAM agencies?",
+    "options": [
+      "Cloud Secret Management Service (CSMS)",
+      "KPS",
+      "Dedicated HSM only",
+      "SCM"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CSMS centrally stores secrets (DB/server passwords) accessed via IAM agencies, so the system records no secrets in code.",
+    "points": 10
+  },
+  {
+    "id": 102,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "A bank needs the highest-assurance SSL certificate with strict organization validation for its public site. Which type?",
+    "options": [
+      "Extended Validated (EV)",
+      "Domain Validated (DV)",
+      "Organization Validated (OV)",
+      "Self-signed"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "EV certificates have the strictest validation and highest assurance, suited to banks/financial institutions; CCM (SCM + PCA) manages certificate lifecycle.",
+    "points": 10
+  },
+  {
+    "id": 103,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "To centralize and audit O&M access to many servers without exposing public SSH on each, use:",
+    "options": [
+      "Cloud Bastion Host (CBH)",
+      "An open security group",
+      "Public EIPs on every server",
+      "OBS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CBH centralizes O&M access with access control and full operation auditing, meeting compliance (e.g., DJCP/MLPS) and avoiding direct public SSH.",
+    "points": 10
+  },
+  {
+    "id": 104,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Which service records resource API operations for audit/compliance and backtracking faults?",
+    "options": [
+      "Cloud Trace Service (CTS)",
+      "LTS",
+      "Cloud Eye",
+      "APM"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CTS records API operations on resources (who/what/when), enabling audit, compliance, security analysis, and fault backtracking.",
+    "points": 10
+  },
+  {
+    "id": 105,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Which is a next-generation cloud-native security operations (SOAR) platform with playbooks that auto-handle 99%+ of incidents within minutes?",
+    "options": [
+      "SecMaster",
+      "DBSS",
+      "HSS",
+      "WAF"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SecMaster provides integrated security operations—asset/situation/incident management, orchestration, and automatic response via built-in playbooks.",
+    "points": 10
+  },
+  {
+    "id": 106,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "A three-tier app must restrict the DB tier so only the app tier can reach port 3306. The cleanest security-group design is:",
+    "options": [
+      "Set the DB security group to allow 3306 with the SOURCE being the app-tier security group",
+      "Open 3306 to 0.0.0.0/0",
+      "Use a network ACL on the ECS",
+      "Bind an EIP to the DB"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A security-group rule's source can be another security group; allowing 3306 from the app-tier security group restricts DB access to the app tier without IP hardcoding.",
+    "points": 10
+  },
+  {
+    "id": 107,
+    "module": "Security Services & Resources",
+    "type": "truefalse",
+    "question": "True or False: A network ACL is stateful and protects subnets, while a security group is stateful and protects ECSs.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Both are stateful; network ACLs operate at the subnet level (5-tuple) and security groups at the ECS level (3-tuple).",
+    "points": 10
+  },
+  {
+    "id": 108,
+    "module": "Security Services & Resources",
+    "type": "single",
+    "question": "Following the bucket-effect principle for security design, the best strategy is:",
+    "options": [
+      "Strengthen the weakest layer and design security at every layer based on requirements",
+      "Add as many security products as possible regardless of fit",
+      "Secure only the network layer",
+      "Rely on a single strong control"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Security depends on the 'shortest board'; design layer-by-layer to requirements and reinforce the weakest point rather than piling on products.",
+    "points": 10
+  },
+  {
+    "id": 109,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Cloud Eye aggregates metrics at what interval and retains them for how long?",
+    "options": [
+      "Aggregates every 5 minutes; retains up to 5 years (console shows last 6 months)",
+      "Every second; retains 1 day",
+      "Every hour; retains 1 month",
+      "Every minute; retains 1 week"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cloud Eye aggregates data every 5 minutes and can retain metrics for up to 5 years; the console displays the last 6 months. Older data can be saved to OBS.",
+    "points": 10
+  },
+  {
+    "id": 110,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which service is purpose-built for distributed-tracing of microservices (full-link topology, transaction analysis)?",
+    "options": [
+      "Application Performance Management (APM)",
+      "Cloud Eye",
+      "LTS",
+      "CTS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "APM diagnoses distributed microservices via tracing, full-link topology, and transaction analysis (Apdex), non-intrusively through an agent.",
+    "points": 10
+  },
+  {
+    "id": 111,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "How does APM collect data from applications?",
+    "options": [
+      "Non-intrusively: deploy an Agent and modify startup parameters; no code change",
+      "By rewriting all application code",
+      "By manual log uploads only",
+      "It cannot collect app data"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "APM uses non-intrusive collection—deploy the Agent and adjust startup parameters; no code modification is required.",
+    "points": 10
+  },
+  {
+    "id": 112,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "What is the core distinction between LTS and CTS?",
+    "options": [
+      "LTS = log management/analysis for troubleshooting/performance; CTS = audit/compliance of resource API operations",
+      "They are identical",
+      "CTS analyzes app logs; LTS audits API calls",
+      "Neither handles logs"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "LTS focuses on log collection/search/analysis; CTS focuses on auditing resource API operations for compliance.",
+    "points": 10
+  },
+  {
+    "id": 113,
+    "module": "O&M & Monitoring Services",
+    "type": "multiple",
+    "question": "Which targets can LTS transfer/dump logs to? (Select all that apply)",
+    "options": [
+      "OBS (long-term cold storage)",
+      "DIS (to EI)",
+      "DMS (Kafka instance for real-time consumption)",
+      "An ECS BIOS"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "LTS transfers logs to OBS, DIS, and DMS (Kafka). 'ECS BIOS' is not a log target.",
+    "points": 10
+  },
+  {
+    "id": 114,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which service centralizes application operations management, host/process monitoring, alarms, and association/log analysis?",
+    "options": [
+      "Application Operations Management (AOM)",
+      "CDN",
+      "IAM",
+      "OBS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "AOM monitors hundreds of metrics, raises host/process alarms, and supports association analysis and log search to locate faults.",
+    "points": 10
+  },
+  {
+    "id": 115,
+    "module": "O&M & Monitoring Services",
+    "type": "multiple",
+    "question": "Which combination gives full-stack observability for a migrated microservice app? (Select all that apply)",
+    "options": [
+      "Cloud Eye (resource metrics)",
+      "AOM (application operations)",
+      "LTS (logs)",
+      "APM (distributed tracing)"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Cloud Eye + AOM + LTS + APM together cover infrastructure metrics, application operations, logs, and tracing.",
+    "points": 10
+  },
+  {
+    "id": 116,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Cloud Eye sends alarm notifications through which service and channels?",
+    "options": [
+      "Simple Message Notification (SMN): email, SMS, HTTP/HTTPS",
+      "Only physical mail",
+      "Only console pop-ups",
+      "DNS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cloud Eye triggers alarms and notifies via SMN over email, SMS, or HTTP/HTTPS.",
+    "points": 10
+  },
+  {
+    "id": 117,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "A workload has predictable daily peaks. The most cost-effective Auto Scaling policy is:",
+    "options": [
+      "Scheduled/periodic (proactive) scaling",
+      "Alarm-based only",
+      "No scaling",
+      "Permanent maximum capacity"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Predictable, periodic load is best met with scheduled/periodic (proactive) scaling, adding capacity before peaks.",
+    "points": 10
+  },
+  {
+    "id": 118,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "A workload has unpredictable, spiky traffic. The right Auto Scaling policy is:",
+    "options": [
+      "Alarm-based (dynamic) scaling on metrics like CPU usage",
+      "Scheduled only",
+      "Fixed capacity",
+      "Manual only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Unpredictable spikes are handled by alarm-based dynamic scaling reacting to real-time metrics (CPU/memory/disk).",
+    "points": 10
+  },
+  {
+    "id": 119,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which service provides Infrastructure as Code (IaC) to provision resources from Terraform/HCL templates as stacks?",
+    "options": [
+      "Resource Formation Service (RFS)",
+      "Cloud Eye",
+      "CDN",
+      "DDM"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "RFS is a final-state IaC engine compatible with Terraform (HCL/Provider) that provisions resources as stacks for repeatable, auditable deployments.",
+    "points": 10
+  },
+  {
+    "id": 120,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which is the recommended Auto Scaling health-check preference order?",
+    "options": [
+      "ELB health check > ECS health check > no health checks",
+      "No health checks is best",
+      "ECS > ELB",
+      "They are equal"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ELB health checks (application-aware) are preferred over ECS health checks, which are preferred over none.",
+    "points": 10
+  },
+  {
+    "id": 121,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which Auto Scaling feature shields specific instances from automatic removal during scale-in?",
+    "options": [
+      "Instance protection (does not protect against health-check failures or manual removal)",
+      "Cooldown period",
+      "Bandwidth scaling",
+      "Source IP hash"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Instance protection prevents auto-removal during scaling actions, but not removal due to failed health checks or manual action.",
+    "points": 10
+  },
+  {
+    "id": 122,
+    "module": "O&M & Monitoring Services",
+    "type": "truefalse",
+    "question": "True or False: Cloud O&M best practice is to automate operations and focus on applications rather than infrastructure.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Cloud O&M emphasizes automation (reducing manual error), observability, and focusing on applications instead of infrastructure.",
+    "points": 10
+  },
+  {
+    "id": 123,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Cloud Eye can trigger which action when a metric alarm fires, enabling automatic capacity changes?",
+    "options": [
+      "Auto Scaling (scale out/in)",
+      "OBS lifecycle transition",
+      "DNS failover only",
+      "A DDM shard split"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cloud Eye alarms can trigger Auto Scaling to add/remove capacity automatically based on metrics.",
+    "points": 10
+  },
+  {
+    "id": 124,
+    "module": "O&M & Monitoring Services",
+    "type": "single",
+    "question": "Which observability data type does APM/AOM primarily handle versus LTS versus Cloud Eye?",
+    "options": [
+      "APM/AOM: application performance metrics/traces; LTS: logs; Cloud Eye: cloud-resource performance metrics",
+      "All three only store logs",
+      "Cloud Eye stores traces; APM stores logs",
+      "They all do the same thing"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "APM/AOM handle application performance (metrics/traces), LTS handles logs, and Cloud Eye handles cloud-resource performance metrics.",
+    "points": 10
+  },
+  {
+    "id": 125,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "In the AKF Scale Cube, what does each axis represent?",
+    "options": [
+      "X = horizontal cloning of identical instances; Y = functional decomposition (microservices); Z = data partitioning (e.g., by region)",
+      "X = sharding; Y = cloning; Z = caching",
+      "All axes mean vertical scaling",
+      "X = region split; Y = cloning; Z = function split"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "AKF: X-axis clones identical instances, Y-axis decomposes by function (microservices), Z-axis partitions data (e.g., by region/customer).",
+    "points": 10
+  },
+  {
+    "id": 126,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "multiple",
+    "question": "Which two technical solutions implement X-axis scaling? (Select all that apply)",
+    "options": [
+      "Load balancing across stateless replicas",
+      "Data replication (primary/secondary or dual-active)",
+      "Functional decomposition into microservices",
+      "Region-based partitioning"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "X-axis scaling = load balancing across stateless replicas + data replication; consistency is the main difficulty for the latter.",
+    "points": 10
+  },
+  {
+    "id": 127,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which ELB algorithm best suits backends of differing capacity, distributing in proportion to assigned weights?",
+    "options": [
+      "Weighted round robin",
+      "Source IP hash",
+      "Least connections (unweighted)",
+      "Random"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Weighted round robin sends more requests to higher-weighted (more capable) backends.",
+    "points": 10
+  },
+  {
+    "id": 128,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "A login service must keep a client pinned to the same backend without external session storage. Which ELB algorithm helps (with caveats)?",
+    "options": [
+      "Source IP hash (though stateless servers + external sessions are still preferred)",
+      "Weighted round robin",
+      "Random",
+      "Least connections"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Source IP hash pins a client to a backend, but the material stresses stateless servers (e.g., sessions in DCS) for true scalability/HA.",
+    "points": 10
+  },
+  {
+    "id": 129,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "To keep app instances stateless so any instance serves any request, externalize session state to:",
+    "options": [
+      "DCS (distributed cache)",
+      "EVS local disk per node",
+      "OBS Archive",
+      "CDN"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Externalizing sessions to a distributed cache (DCS) makes instances stateless, enabling load balancing and elastic scaling.",
+    "points": 10
+  },
+  {
+    "id": 130,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which DMS branch uses three replicas with the Raft consistency protocol, offering stronger consistency than RabbitMQ/Kafka?",
+    "options": [
+      "DMS for RocketMQ",
+      "DMS for Kafka",
+      "DMS for RabbitMQ",
+      "DMS for Redis"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DMS for RocketMQ uses three replicas with Raft, providing more consistency than RabbitMQ or Kafka.",
+    "points": 10
+  },
+  {
+    "id": 131,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which DMS branch provides message broadcast, transactional messages, dead-letter and priority queues for flash sales/flow control?",
+    "options": [
+      "DMS for RabbitMQ",
+      "DMS for Kafka",
+      "DMS for RocketMQ",
+      "DMS for InfluxDB"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DMS for RabbitMQ offers broadcast, transactional messages, routing, dead-letter and priority queues—suited to flash sales, flow control, decoupling.",
+    "points": 10
+  },
+  {
+    "id": 132,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which messaging system has the highest single-node QPS per the material?",
+    "options": [
+      "Kafka (~10^6)",
+      "RabbitMQ (~10^5)",
+      "RocketMQ (~10^5)",
+      "All equal"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Single-node Kafka reaches ~10^6 QPS, higher than RabbitMQ (~10^5) and RocketMQ (~10^5, above RabbitMQ but below Kafka).",
+    "points": 10
+  },
+  {
+    "id": 133,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which is the correct loosely coupled publish/subscribe pattern using SMN?",
+    "options": [
+      "Publishers post to a topic; subscribers receive notifications; the two don't know each other",
+      "Subscribers poll publishers directly",
+      "Publishers call each subscriber's API synchronously",
+      "There is exactly one publisher and one subscriber"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SMN pub/sub decouples publishers and subscribers via topics; subscribers are notified on publish, and neither side knows the other.",
+    "points": 10
+  },
+  {
+    "id": 134,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "An e-commerce site has huge promotion spikes and idle troughs. Which architecture best balances cost and availability?",
+    "options": [
+      "ELB + cross-AZ Auto Scaling on stateless ECS, with DCS cache and CDN for static content",
+      "One fixed oversized server",
+      "Single-AZ single node",
+      "No scaling, no cache"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Spiky load suits ELB + cross-AZ Auto Scaling on stateless instances, with DCS to absorb read pressure and CDN to offload static content.",
+    "points": 10
+  },
+  {
+    "id": 135,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "multiple",
+    "question": "Which are basic Auto Scaling concepts? (Select all that apply)",
+    "options": [
+      "Scaling group and scaling configuration",
+      "Scaling policy and scaling action",
+      "Cooldown period and bandwidth scaling",
+      "Object versioning"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Auto Scaling concepts: scaling group, configuration, policy, action, cooldown period, and bandwidth scaling. Object versioning is OBS.",
+    "points": 10
+  },
+  {
+    "id": 136,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "truefalse",
+    "question": "True or False: Auto Scaling instance removal can use policies like oldest-first or newest-first, and manually added instances are not auto-deleted.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Removal policies include oldest/newest and newest-from-oldest-config, with AZ balancing; manually added instances are not auto-deleted.",
+    "points": 10
+  },
+  {
+    "id": 137,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Why is async decoupling via message-oriented middleware (DMS) introduced in evolving architectures?",
+    "options": [
+      "To decouple tightly coupled subsystems, enabling parallel/scheduled processing and multi-system integration",
+      "To make systems synchronous and tightly coupled",
+      "To remove the need for databases",
+      "To replace load balancers"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Message-oriented middleware enables asynchronous decoupling, parallel/scheduled processing, and multi-system integration, reducing tight coupling.",
+    "points": 10
+  },
+  {
+    "id": 138,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which performance guidance is given for a loosely coupled distributed architecture?",
+    "options": [
+      "Use few locks (avoid pessimistic locks), don't turn parallel into serial, shard distributed queues",
+      "Use complex coordination everywhere",
+      "Convert parallel systems to serial for safety",
+      "Use as many pessimistic locks as possible"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Minimize locks (especially pessimistic), avoid serializing parallel work, and shard distributed queues; complex coordination is discouraged for loose coupling.",
+    "points": 10
+  },
+  {
+    "id": 139,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "How is cross-region traffic distribution / DR site selection achieved (since ELB is regional)?",
+    "options": [
+      "DNS resolution policies (geographic/weighted/ISP-based) and website-monitoring-driven switchover",
+      "A single global ELB",
+      "Security groups",
+      "VPC peering"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DNS policies route users to the nearest/most-appropriate region and enable DR switchover (DNS has no native health check, so Cloud Eye website monitoring assists).",
+    "points": 10
+  },
+  {
+    "id": 140,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "A high-volume data pipeline needs durable, ordered streaming with open-source compatibility. Which DMS branch and trait fits stream processing best?",
+    "options": [
+      "DMS for Kafka — high throughput streaming, system decoupling, traffic balancing",
+      "DMS for RabbitMQ — priority queues only",
+      "DMS for RocketMQ — no streaming",
+      "None support streaming"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DMS for Kafka is the fully-managed high-reliability/throughput choice for real-time streaming, stream processing, decoupling, and traffic balancing.",
+    "points": 10
+  },
+  {
+    "id": 141,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "What does a loosely coupled EIP-based model achieve when a backend server fails or is upgraded?",
+    "options": [
+      "The EIP can be rebound to another server to keep serving requests; the private IP is hidden",
+      "All requests are dropped permanently",
+      "The database serves clients directly",
+      "Nothing changes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An EIP hides the backend private IP; on failure/upgrade it can be rebound to another server, keeping service available without tying users to a specific server.",
+    "points": 10
+  },
+  {
+    "id": 142,
+    "module": "Distributed, Scalable & Messaging",
+    "type": "single",
+    "question": "Which is true about modularization for scalability?",
+    "options": [
+      "High cohesion, low coupling, and high reusability let modules scale/upgrade independently with limited blast radius",
+      "Tightly coupling everything improves scalability",
+      "Monoliths always scale better than microservices",
+      "Modularity increases change risk"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Modular design (high cohesion, low coupling, high reusability) lets you change/scale a small part independently, limiting risk—key to scalable systems.",
+    "points": 10
+  },
+  {
+    "id": 143,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Define RPO and RTO precisely.",
+    "options": [
+      "RPO = how much data is lost (recovery point); RTO = how long recovery takes (recovery time)",
+      "RPO = recovery time; RTO = data loss",
+      "Both measure uptime percentage",
+      "Both measure throughput"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "RPO is the point in time to which data is recovered (data-loss amount); RTO is how fast service is restored.",
+    "points": 10
+  },
+  {
+    "id": 144,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Which equation and relationship are correct for availability?",
+    "options": [
+      "Availability = MTBF / (MTBF + MTTR); high reliability + high maintainability = high availability",
+      "Availability = MTTR / MTBF",
+      "High reliability alone guarantees high availability",
+      "Availability = MTBF − MTTR"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Availability = MTBF/(MTBF+MTTR). High reliability (high MTBF) plus high maintainability (low MTTR) yields high availability; reliability alone is insufficient.",
+    "points": 10
+  },
+  {
+    "id": 145,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Approximately how much yearly downtime does 99.99% availability allow?",
+    "options": [
+      "~52.56 minutes",
+      "~8.76 hours",
+      "~5.26 minutes",
+      "~36.5 days"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "99.99% ≈ 52.56 minutes/year. 99.9% ≈ 8.76 hours; 99.999% ≈ 5.26 minutes.",
+    "points": 10
+  },
+  {
+    "id": 146,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Which DR solution achieves RPO = 0 and near-zero RTO WITHIN a region?",
+    "options": [
+      "On-cloud intra-region cross-AZ active-active (synchronous RDS/GaussDB replication, ELB health-check switchover)",
+      "Cold standby with manual DNS change",
+      "Single-AZ node",
+      "Weekly backups only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cross-AZ active-active with synchronous replication gives RPO=0; ELB health checks (seconds) deliver near-zero RTO.",
+    "points": 10
+  },
+  {
+    "id": 147,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Which DR topology protects against a FULL regional disaster?",
+    "options": [
+      "Two-city three-center (cross-region) DR with DNS-based traffic switching",
+      "Single-AZ deployment",
+      "Local backups only",
+      "One ECS, no backup"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Two-city three-center adds a cross-region standby on top of active-active, surviving regional disasters (any two centers can fail).",
+    "points": 10
+  },
+  {
+    "id": 148,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "In the two-city three-center design, what RDS replication ratio and cross-region copy method are used?",
+    "options": [
+      "1:1:1 primary/standby RDS replication; OBS cross-region replication for configs/logs/snapshots/backups",
+      "2:1 with no cross-region copy",
+      "No replication",
+      "Synchronous cross-account replication"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "RDS uses 1:1:1 replication across centers; OBS cross-region replication handles configs, logs, snapshots, and backups.",
+    "points": 10
+  },
+  {
+    "id": 149,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Which Huawei Cloud storage service gives cross-AZ DR with ZERO RPO via synchronous replication?",
+    "options": [
+      "Storage Disaster Recovery Service (SDRS)",
+      "CBR",
+      "DES",
+      "OBS lifecycle"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SDRS provides cross-AZ DR with zero RPO based on synchronous data replication.",
+    "points": 10
+  },
+  {
+    "id": 150,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Cold standby vs hot standby vs active-active differ how, regarding cost and RTO?",
+    "options": [
+      "Cold = standby off (low cost, higher RTO); hot = standby running but idle (higher cost, low RTO); active-active = both serve (highest utilization, near-zero RTO)",
+      "Cold has the lowest RTO",
+      "Active-active has the highest RTO",
+      "All cost the same"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cold standby is cheapest but slowest to recover; hot standby runs idle (faster); active-active serves from both, maximizing utilization and minimizing RTO.",
+    "points": 10
+  },
+  {
+    "id": 151,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "When an AZ at the production site fails, which service switches services to the healthy AZ automatically?",
+    "options": [
+      "Elastic Load Balance (ELB) via health checks",
+      "DNS (used for cross-region)",
+      "CDN",
+      "Auto Scaling alone"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ELB health checks reroute traffic to the healthy AZ in seconds; DNS handles cross-region switching.",
+    "points": 10
+  },
+  {
+    "id": 152,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Which service performs cross-AZ/cross-region database replication for DR (and online migration)?",
+    "options": [
+      "Data Replication Service (DRS)",
+      "CBR",
+      "Cloud Eye",
+      "CDN"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DRS replicates databases for migration and DR, including cross-region replication; for active-active in-region, RDS multi-AZ sync is used.",
+    "points": 10
+  },
+  {
+    "id": 153,
+    "module": "DR & HA Services",
+    "type": "truefalse",
+    "question": "True or False: Backups give point-in-time recovery while replication keeps a near-current copy but can propagate logical errors.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Backups protect against logical corruption (point-in-time); replication minimizes RPO but can replicate errors—use both and point-in-time recovery.",
+    "points": 10
+  },
+  {
+    "id": 154,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "For DR performance, what should be tuned to balance switchover speed against overhead?",
+    "options": [
+      "DNS configuration and TTL (and GSLB can speed switchover)",
+      "EVS disk type",
+      "OBS storage class",
+      "Security group rules"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DR switchover via DNS depends on cache/TTL; tuning DNS/TTL (or using GSLB) balances overhead against switchover speed.",
+    "points": 10
+  },
+  {
+    "id": 155,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "Chaos engineering's purpose and a key safeguard are:",
+    "options": [
+      "Experiment on the system to build confidence it withstands failures; control the blast radius and ensure rollback",
+      "Randomly break production with no plan",
+      "Disable monitoring during tests",
+      "Run only in dev, never measure"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Chaos engineering injects controlled failures to validate resilience, with bounded blast radius, rollback-capable injection, and controllable rollback time.",
+    "points": 10
+  },
+  {
+    "id": 156,
+    "module": "DR & HA Services",
+    "type": "multiple",
+    "question": "Which services are recommended for the two-city three-center DR solution? (Select all that apply)",
+    "options": [
+      "ECS, DNS, ELB",
+      "Auto Scaling and RDS",
+      "OBS (cross-region replication)",
+      "CDN as the database"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Recommended: ECS, DNS, ELB, Auto Scaling, RDS, and OBS (cross-region replication). CDN is not a database.",
+    "points": 10
+  },
+  {
+    "id": 157,
+    "module": "DR & HA Services",
+    "type": "single",
+    "question": "In the VMALL active-active design, what roles do GaussDB(for Redis) and GaussDB(for MySQL) play?",
+    "options": [
+      "GaussDB(for Redis) is the front-end cache for traffic peaks; GaussDB(for MySQL) uses multi-AZ primary/standby with up to 15 read replicas",
+      "Redis is the primary DB; MySQL is the cache",
+      "Both are object stores",
+      "Both are DNS servers"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GaussDB(for Redis) caches to absorb peak traffic; GaussDB(for MySQL) runs multi-AZ primary/standby supporting up to 15 read replicas.",
+    "points": 10
+  },
+  {
+    "id": 158,
+    "module": "DR & HA Services",
+    "type": "truefalse",
+    "question": "True or False: Periodic DR drills are recommended to validate that the recovery plan, RPO/RTO, and tooling actually work.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. Regular DR drills confirm the plan, tooling, and RPO/RTO targets before a real disaster occurs.",
+    "points": 10
+  },
+  {
+    "id": 159,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Which service is Huawei Cloud's Kubernetes/Docker orchestration engine scaling to 10,000 nodes per cluster?",
+    "options": [
+      "Cloud Container Engine (CCE)",
+      "Cloud Container Instance (CCI)",
+      "SWR",
+      "FunctionGraph"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CCE orchestrates Kubernetes/Docker clusters (up to 10,000 nodes), manages container networks in VPCs, and uses Volcano for scheduling.",
+    "points": 10
+  },
+  {
+    "id": 160,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "A team wants to run containers with NO cluster management, per-second billing, and seconds-level startup. Which service?",
+    "options": [
+      "Cloud Container Instance (CCI) — serverless containers",
+      "CCE with self-managed nodes",
+      "ECS + Docker",
+      "BMS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CCI is serverless containers: no cluster to manage, per-second billing, seconds-level startup, SWR integration.",
+    "points": 10
+  },
+  {
+    "id": 161,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Where are container images stored/managed for CCE and CCI?",
+    "options": [
+      "SoftWare Repository for Container (SWR)",
+      "OBS Archive",
+      "EVS",
+      "DDM"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SWR manages container images across their lifecycle (push/pull via console, Docker API/CLI) and works with CCE/CCI or standalone.",
+    "points": 10
+  },
+  {
+    "id": 162,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Which best describes the application architecture generations in order?",
+    "options": [
+      "1st monolithic (tightly coupled) → 2nd SOA (loosely coupled, often ESB) → 3rd microservice (decoupled, CI/CD, auto scaling)",
+      "Microservice → SOA → monolithic",
+      "SOA → monolithic → microservice",
+      "Monolithic → microservice → SOA"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Evolution: monolithic → SOA → microservice; microservices favor two-pizza teams, DevOps CI/CD, and elastic scaling.",
+    "points": 10
+  },
+  {
+    "id": 163,
+    "module": "Containers, Agility & Serverless",
+    "type": "multiple",
+    "question": "Per the material, microservices must satisfy which four properties? (Select all that apply)",
+    "options": [
+      "Small (single responsibility)",
+      "Independent (own process, independently deployable)",
+      "Light (lightweight comms, usually HTTP/REST)",
+      "Loose (loosely coupled)"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Microservices are Small, Independent, Light, and Loose: small single-responsibility services, own/independent processes, lightweight HTTP/REST comms, loose coupling.",
+    "points": 10
+  },
+  {
+    "id": 164,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "How do microservices differ from traditional SOA?",
+    "options": [
+      "They avoid the ESB-based, centralized governance of SOA; each runs as an independent process with lightweight comms",
+      "They require an ESB and centralized governance",
+      "They cannot be deployed independently",
+      "They are monolithic"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Unlike ESB-centric, centrally governed SOA, microservices are independently compiled/deployed/run with lightweight communication.",
+    "points": 10
+  },
+  {
+    "id": 165,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "What problem does a service mesh (e.g., Huawei ASM, Istio-based) solve for microservices?",
+    "options": [
+      "It handles inter-service communication (discovery, LB, circuit breaking) via sidecars, so developers focus on business logic",
+      "It stores objects",
+      "It shards databases",
+      "It replaces the container registry"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A service mesh is an infrastructure layer (sidecars) handling service-to-service communication, letting developers avoid embedding network functions in code.",
+    "points": 10
+  },
+  {
+    "id": 166,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "What is FunctionGraph and its billing model?",
+    "options": [
+      "A serverless FaaS service billed per request count and execution duration, auto-scaling with concurrency",
+      "An always-on VM billed hourly",
+      "A container registry",
+      "A relational DB"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "FunctionGraph is serverless FaaS: bills by request count and duration, auto-scales with concurrency, integrates with LTS/AOM, and needs no VM management.",
+    "points": 10
+  },
+  {
+    "id": 167,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Distinguish FaaS from BaaS.",
+    "options": [
+      "FaaS = event-driven functions you deploy; BaaS = API-based third-party backend services that are serverless to developers",
+      "They are identical",
+      "BaaS is event-driven functions; FaaS is backend APIs",
+      "Both require managing servers"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "FaaS provides event-driven function execution; BaaS provides ready backend capabilities via APIs that auto-scale transparently.",
+    "points": 10
+  },
+  {
+    "id": 168,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "What is DevOps, fundamentally?",
+    "options": [
+      "A culture/practice of Dev+Ops collaboration with automated delivery and infrastructure changes for faster, more reliable releases",
+      "A single CI tool",
+      "A network protocol",
+      "A storage class"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DevOps emphasizes collaboration between development and operations plus automation of delivery and infrastructure changes for faster, more reliable releases.",
+    "points": 10
+  },
+  {
+    "id": 169,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Which service is the one-stop DevSecOps platform spanning requirements, code, build, test, deploy, and release?",
+    "options": [
+      "CodeArts",
+      "SWR",
+      "CCE",
+      "RFS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CodeArts is a one-stop DevSecOps platform covering the full software lifecycle, integrating with SWR and CCE for image/app delivery.",
+    "points": 10
+  },
+  {
+    "id": 170,
+    "module": "Containers, Agility & Serverless",
+    "type": "multiple",
+    "question": "Compared with the waterfall model, what are agile development's advantages? (Select all that apply)",
+    "options": [
+      "Timely response to change",
+      "Shorter delivery period",
+      "Timely feedback",
+      "Customer engagement"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Agile is value-driven and adaptable: it responds to change, delivers in shorter cycles, gives timely feedback, and engages customers continuously.",
+    "points": 10
+  },
+  {
+    "id": 171,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "A new microservice version must roll out with limited blast radius. Which technique fits cloud-native gray release?",
+    "options": [
+      "Ring-based grayscale/canary rollout with monitoring before full traffic",
+      "Big-bang 100% deployment",
+      "No monitoring",
+      "Disable rollback"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cloud-native gray release uses rings (Ring 0→4)/canary to expose a small slice first, monitoring before progressively increasing traffic.",
+    "points": 10
+  },
+  {
+    "id": 172,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "Which CCE capability supports large-scale, heterogeneous compute (x86/Kunpeng/GPU/Ascend) and batch scheduling?",
+    "options": [
+      "Heterogeneous nodes with Volcano batch scheduling (~30% efficiency gain)",
+      "Single-arch x86 only",
+      "No scheduler",
+      "Serverless-only with no nodes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "CCE supports heterogeneous compute (x86/Kunpeng/GPU/Ascend) and uses Volcano for batch scheduling, improving efficiency ~30%.",
+    "points": 10
+  },
+  {
+    "id": 173,
+    "module": "Containers, Agility & Serverless",
+    "type": "single",
+    "question": "What is the deployment-unit progression from VM to serverless?",
+    "options": [
+      "VM (guest OS + bin/libs + app) → Container (bin/libs + app) → Serverless/FunctionGraph (just the function)",
+      "Serverless → Container → VM",
+      "Container → VM → bare metal",
+      "Function → VM → Container"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Each step removes management overhead: VM (full guest OS) → container (shared OS, bin/libs) → serverless function (only your code).",
+    "points": 10
+  },
+  {
+    "id": 174,
+    "module": "Containers, Agility & Serverless",
+    "type": "truefalse",
+    "question": "True or False: A monolithic app must be fully redeployed for any change, whereas microservices typically redeploy only the changed service.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "True. A key microservice advantage is redeploying only the modified service, unlike a monolith that requires redeploying the whole application.",
+    "points": 10
+  },
+  {
+    "id": 175,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which service is a Hadoop-based big data platform offering Spark, Flink, Kafka, HBase, Hudi, ClickHouse, etc.?",
+    "options": [
+      "MapReduce Service (MRS)",
+      "DLI",
+      "GaussDB(DWS)",
+      "DataArts Studio"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "MRS provides Hadoop-based components (Spark, Flink, Kafka, HBase, Hudi, ClickHouse) for data lakes, warehouses, BI, and AI.",
+    "points": 10
+  },
+  {
+    "id": 176,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which MRS use case fits second-level queries over years of vehicle data indexed by vehicle ID?",
+    "options": [
+      "Large-scale data storage using HBase (index by vehicle ID for second-level queries)",
+      "Real-time stream processing only",
+      "OLAP cube only",
+      "Object archival"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "MRS HBase supports massive structured storage with index-based second-level queries (e.g., IoV vehicle maintenance lookups by ID).",
+    "points": 10
+  },
+  {
+    "id": 177,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which service is SERVERLESS stream/batch/interactive analysis compatible with Spark, Flink, and Presto-based openLooKeng?",
+    "options": [
+      "Data Lake Insight (DLI)",
+      "MRS",
+      "GaussDB(DWS)",
+      "ModelArts"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DLI is serverless analysis (Spark/Flink/openLooKeng) with ANSI SQL 2003 support, cross-source analysis, and multi-tenant control.",
+    "points": 10
+  },
+  {
+    "id": 178,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "In the game-analytics solution, how do OBS and DLI reduce cost?",
+    "options": [
+      "They decouple storage (OBS) from compute (DLI) so growing data doesn't raise compute cost; resources are on-demand",
+      "By deleting data",
+      "By disabling analytics",
+      "By using fixed clusters"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "OBS (storage) + DLI (serverless compute) decouple storage from compute; data growth doesn't increase compute cost and resources are consumed on demand.",
+    "points": 10
+  },
+  {
+    "id": 179,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which service is the cloud data warehouse supporting ANSI SQL 99/2003, PostgreSQL/Oracle ecosystems, petabyte-scale analytics?",
+    "options": [
+      "GaussDB(DWS)",
+      "DDS",
+      "DCS",
+      "OBS"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GaussDB(DWS) is a fully-managed MPP data warehouse (ANSI SQL 99/2003, PostgreSQL/Oracle ecosystems) for petabyte-scale analytics with on-demand scale-out and no downtime.",
+    "points": 10
+  },
+  {
+    "id": 180,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which service ingests data from many sources (agent, Flume/Logstash plugins, Kafka-API compatible) into the big-data pipeline?",
+    "options": [
+      "Data Ingestion Service (DIS)",
+      "DRS",
+      "SMS",
+      "CDN"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DIS ingests data via agents, Flume/Logstash plugins, and is compatible with open-source Kafka APIs.",
+    "points": 10
+  },
+  {
+    "id": 181,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which is the one-stop data lifecycle platform (integration, development, governance, services)?",
+    "options": [
+      "DataArts Studio",
+      "ModelArts",
+      "MRS",
+      "DLI"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DataArts Studio manages the full data lifecycle—integration, development, governance, and services—atop big-data engines.",
+    "points": 10
+  },
+  {
+    "id": 182,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "multiple",
+    "question": "Which are components of DataArts Studio? (Select all that apply)",
+    "options": [
+      "DataArts Migration and Factory",
+      "DataArts Catalog and Architecture",
+      "DataArts Security and Quality (and DataService)",
+      "DataArts FunctionGraph"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "DataArts Studio includes Migration, Factory, Catalog, Architecture, Security, Quality, and DataService. There is no 'DataArts FunctionGraph'.",
+    "points": 10
+  },
+  {
+    "id": 183,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which is the one-stop AI platform to build/train/deploy models from cloud to edge?",
+    "options": [
+      "ModelArts",
+      "MRS",
+      "DLI",
+      "Workspace"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "ModelArts is a one-stop AI platform for data prep, training, management, and deployment across cloud and edge.",
+    "points": 10
+  },
+  {
+    "id": 184,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "multiple",
+    "question": "Which engines/chips does ModelArts support? (Select all that apply)",
+    "options": [
+      "TensorFlow, PyTorch, MXNet, Caffe",
+      "Huawei MindSpore and MoXing",
+      "Ascend NPUs and Kunpeng CPUs alongside x86/GPU",
+      "Only one proprietary engine"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "ModelArts supports mainstream engines, Huawei MindSpore/MoXing, custom images, and both mainstream (x86/GPU) and Huawei chips (Ascend/Kunpeng).",
+    "points": 10
+  },
+  {
+    "id": 185,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "What are Pangu models?",
+    "options": [
+      "Pre-trained large models (CV, NLP, multimodal) combining industry knowledge with AI",
+      "A relational database",
+      "A storage tier",
+      "A network ACL"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Pangu models are pre-trained large models (CV/NLP/multimodal) available in ModelArts, combining industry knowledge with AI.",
+    "points": 10
+  },
+  {
+    "id": 186,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which general AI APIs are offered in the EI enablement kits?",
+    "options": [
+      "ASR, TTS, Image, NLP, Face, OCR, Moderation",
+      "Only OCR",
+      "Only TTS",
+      "None"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "EI general APIs include ASR, TTS, Image, NLP, Face, OCR, and Moderation, alongside ModelArts and AI Gallery.",
+    "points": 10
+  },
+  {
+    "id": 187,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which service provides cloud desktops/applications (VDI) for secure, flexible remote office?",
+    "options": [
+      "Huawei Cloud Workspace",
+      "Cloud Meeting",
+      "Live",
+      "MetaStudio"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Workspace delivers cloud desktops/applications with data kept on the cloud (not local devices) for secure, flexible office use cases.",
+    "points": 10
+  },
+  {
+    "id": 188,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "Which media service provides livestream ingestion/distribution and processing (transcoding, snapshot, recording) for low-latency UHD?",
+    "options": [
+      "Huawei Cloud Live",
+      "MetaStudio",
+      "Cloud Meeting",
+      "Workspace"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Huawei Cloud Live handles livestream ingestion/distribution and media processing for low-latency UHD at high concurrency.",
+    "points": 10
+  },
+  {
+    "id": 189,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "multiple",
+    "question": "Which are the four MetaStudio services? (Select all that apply)",
+    "options": [
+      "Modeling",
+      "Asset management",
+      "Editing",
+      "Rendering"
+    ],
+    "correct": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "MetaStudio's four services are Modeling, Asset management, Editing, and Rendering, with pipelines for virtual humans, virtual livestreaming, 3D space, and virtual-physical integration.",
+    "points": 10
+  },
+  {
+    "id": 190,
+    "module": "Advanced Services (Big Data, AI, Media)",
+    "type": "single",
+    "question": "A company needs petabyte-scale analytics with batch + real-time import and association analysis on trillions of records in seconds. Best service?",
+    "options": [
+      "GaussDB(DWS)",
+      "DDS",
+      "DCS",
+      "OBS Archive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "GaussDB(DWS) supports petabyte-scale storage, batch + real-time import, and second-level association analysis over trillions of records.",
+    "points": 10
+  },
+  {
+    "id": 191,
+    "module": "Architecture Methodology & Foundations",
+    "type": "multiple",
+    "question": "Which are the five principles of Huawei Cloud solution architecture design? (Select all that apply)",
+    "options": [
+      "Security and Reliability",
+      "Performance and Cost-effectiveness",
+      "Maintainability",
+      "Marketability"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The five principles are Security, Reliability, Performance, Cost-effectiveness, and Maintainability. 'Marketability' is not one of them.",
+    "points": 10
+  },
+  {
+    "id": 192,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "How are a Region and an Availability Zone (AZ) related?",
+    "options": [
+      "A region contains one or more isolated AZs; AZs in a region have independent power/network and communicate over a private LAN",
+      "An AZ contains multiple regions",
+      "Regions and AZs are the same thing",
+      "AZs in a region share one power supply"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A region comprises one or more AZs; each AZ has independent power/network, and AZs in a region interconnect over a private network. Regions are fully isolated from each other.",
+    "points": 10
+  },
+  {
+    "id": 193,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "For high availability with minimal cost increase, how many AZs does the methodology recommend?",
+    "options": [
+      "At least two AZs (a second AZ adds availability without extra cost); beyond three adds complexity with limited gain",
+      "Always exactly one AZ",
+      "Always five AZs",
+      "AZ count is irrelevant"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "For HA, use at least two AZs (one more doesn't increase cost); beyond three the availability gain is limited while complexity rises.",
+    "points": 10
+  },
+  {
+    "id": 194,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "A workload must meet data-residency law requiring data to stay in-country. The primary architectural choice is:",
+    "options": [
+      "Select a compliant in-country region (regions are isolated and define data location)",
+      "Pick the cheapest region anywhere",
+      "Use any AZ",
+      "Disable encryption"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Compliance/data residency is met by choosing a compliant in-country region, since regions define where data resides and are isolated.",
+    "points": 10
+  },
+  {
+    "id": 195,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "Which three service models and their boundaries are correct?",
+    "options": [
+      "IaaS (compute/storage, you manage OS up); PaaS (dev/deploy platform); SaaS (ready application)",
+      "IaaS provides finished apps; SaaS provides bare VMs",
+      "PaaS provides only hardware",
+      "All three are identical"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "IaaS provides infrastructure (you manage OS and up); PaaS provides a platform for developing/deploying apps; SaaS provides ready-to-use applications.",
+    "points": 10
+  },
+  {
+    "id": 196,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "Which key performance metrics does the methodology emphasize for cloud applications?",
+    "options": [
+      "Latency, throughput, IOPS, and concurrency",
+      "Only price",
+      "Only disk size",
+      "Only number of AZs"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Latency, throughput, IOPS, and concurrency are the key performance metrics; latency is the most intuitive.",
+    "points": 10
+  },
+  {
+    "id": 197,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "What is the smallest unit of application cloud migration / deployment on the cloud?",
+    "options": [
+      "An application instance",
+      "An application",
+      "A region",
+      "A VPC"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An application instance (an independent operating environment with its own attributes) is the minimum unit for deploying/migrating on the cloud; applications:instances = 1:N.",
+    "points": 10
+  },
+  {
+    "id": 198,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "In the 12-step optimization roadmap, which statement is correct?",
+    "options": [
+      "The steps are not strictly ordered and not all are mandatory; apply them flexibly as needed",
+      "All 12 must be done in exact order",
+      "Only the first step matters",
+      "They must all run simultaneously"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The 12 optimization steps (single-node → read/write split → cache → search → sharding → NoSQL → MQ → CDN → multi-active → microservices) are flexible and not all mandatory.",
+    "points": 10
+  },
+  {
+    "id": 199,
+    "module": "Architecture Methodology & Foundations",
+    "type": "single",
+    "question": "An order-center workload needs HA web/app tiers, a primary/standby DB, cache, and Internet entry. Which mapping is most appropriate?",
+    "options": [
+      "ELB + cross-AZ ECS (Auto Scaling) + RDS primary/standby + DCS cache + EIP/NAT + CDN/DNS",
+      "A single ECS with a local DB",
+      "OBS Archive as the database",
+      "Only a NAT gateway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A robust order-center design uses ELB across AZs, Auto Scaling ECS, RDS primary/standby, DCS cache, EIP/NAT for egress, and CDN/DNS for entry—applying the five principles.",
+    "points": 10
+  },
+  {
+    "id": 200,
+    "module": "Architecture Methodology & Foundations",
+    "type": "truefalse",
+    "question": "True or False: 'High reliability' alone guarantees 'high availability'.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "False. Availability = MTBF/(MTBF+MTTR); high reliability with poor maintainability (high MTTR) still yields low availability. High reliability + high maintainability = high availability.",
+    "points": 10
+  }
+]

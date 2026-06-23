@@ -1,33 +1,64 @@
-import { TOPICS, setsForTopic } from "../data/quizData";
+import {
+  BANK_LIST,
+  topicsForBank,
+  setsForTopic,
+  isBankFlashcardOnly,
+} from "../data/quizData";
 
-function StartScreen({ mode, topic, setIndex, best, dispatch }) {
-  const sets = setsForTopic(topic);
+function StartScreen({ bank, mode, topic, setIndex, best, dispatch }) {
+  const topics = topicsForBank(bank);
+  const sets = setsForTopic(bank, topic);
   const activeSet = sets[setIndex] || sets[0];
-  const scopeKey = `quiz|${topic}|${setIndex}`;
+  const flashcardOnly = isBankFlashcardOnly(bank);
+  const effectiveMode = flashcardOnly ? "flashcard" : mode;
+  const scopeKey = `quiz|${bank}|${topic}|${setIndex}`;
   const bestRecord = best[scopeKey];
 
   return (
     <div className="start">
       <h2>Test your Huawei Cloud HCCDP knowledge</h2>
       <p className="subtitle">
-        400 multiple-choice questions across 14 modules. Pick a mode and a
-        topic to begin.
+        Choose a question bank, a mode, and a topic to begin.
       </p>
 
+      {/* Bank selector */}
+      <div className="bank-toggle" role="tablist" aria-label="Question bank">
+        {BANK_LIST.map((b) => (
+          <button
+            key={b.id}
+            role="tab"
+            aria-selected={bank === b.id}
+            className={`bank-btn ${bank === b.id ? "active" : ""}`}
+            onClick={() => dispatch({ type: "setBank", payload: b.id })}
+          >
+            <span className="bank-title">{b.label}</span>
+            <span className="bank-count">{b.count} questions</span>
+            <span className="bank-tagline">{b.tagline}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Mode selector */}
       <div className="mode-toggle" role="tablist" aria-label="Practice mode">
         <button
           role="tab"
-          aria-selected={mode === "quiz"}
-          className={`mode-btn ${mode === "quiz" ? "active" : ""}`}
+          aria-selected={effectiveMode === "quiz"}
+          className={`mode-btn ${effectiveMode === "quiz" ? "active" : ""} ${
+            flashcardOnly ? "disabled" : ""
+          }`}
           onClick={() => dispatch({ type: "setMode", payload: "quiz" })}
+          disabled={flashcardOnly}
+          title={flashcardOnly ? "This bank is flashcard-only" : undefined}
         >
           <span className="mode-title">⏱️ Quiz</span>
-          <span className="mode-desc">Timed set, review at the end</span>
+          <span className="mode-desc">
+            {flashcardOnly ? "Not available for this bank" : "Timed set, review at the end"}
+          </span>
         </button>
         <button
           role="tab"
-          aria-selected={mode === "flashcard"}
-          className={`mode-btn ${mode === "flashcard" ? "active" : ""}`}
+          aria-selected={effectiveMode === "flashcard"}
+          className={`mode-btn ${effectiveMode === "flashcard" ? "active" : ""}`}
           onClick={() => dispatch({ type: "setMode", payload: "flashcard" })}
         >
           <span className="mode-title">🃏 Flashcard</span>
@@ -35,6 +66,7 @@ function StartScreen({ mode, topic, setIndex, best, dispatch }) {
         </button>
       </div>
 
+      {/* Topic selector */}
       <label className="field">
         <span className="field-label">Topic</span>
         <select
@@ -43,7 +75,7 @@ function StartScreen({ mode, topic, setIndex, best, dispatch }) {
             dispatch({ type: "setTopic", payload: e.target.value })
           }
         >
-          {TOPICS.map((t) => (
+          {topics.map((t) => (
             <option key={t.value} value={t.value}>
               {t.label}
             </option>
@@ -51,6 +83,7 @@ function StartScreen({ mode, topic, setIndex, best, dispatch }) {
         </select>
       </label>
 
+      {/* Set selector (only when a topic splits into multiple sets) */}
       {sets.length > 1 && (
         <label className="field">
           <span className="field-label">Set</span>
@@ -71,22 +104,20 @@ function StartScreen({ mode, topic, setIndex, best, dispatch }) {
 
       <div className="start-meta">
         <span className="pill">{activeSet ? activeSet.count : 0} questions</span>
-        {mode === "quiz" && activeSet && (
-          <span className="pill">
-            ⏱ {Math.round((activeSet.count * 60) / 60)} min limit
-          </span>
+        {effectiveMode === "quiz" && activeSet && (
+          <span className="pill">⏱ {activeSet.count} min limit</span>
         )}
-        {mode === "quiz" && bestRecord && (
+        {effectiveMode === "quiz" && bestRecord && (
           <span className="pill best">★ Best {bestRecord.percent}%</span>
         )}
       </div>
 
       <button className="btn btn-cta" onClick={() => dispatch({ type: "start" })}>
-        {mode === "quiz" ? "Start Quiz" : "Start Flashcards"}
+        {effectiveMode === "quiz" ? "Start Quiz" : "Start Flashcards"}
       </button>
 
       <p className="hint">
-        {mode === "quiz"
+        {effectiveMode === "quiz"
           ? "Answer every question, then submit to see your score and a full answer review."
           : "Tap an option to reveal the correct answer and explanation right away."}
       </p>

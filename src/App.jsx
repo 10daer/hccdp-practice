@@ -12,6 +12,7 @@ import {
   buildSet,
   setsForTopic,
   isAnswerCorrect,
+  isBankFlashcardOnly,
 } from "./data/quizData";
 
 const SECONDS_PER_QUESTION = 60;
@@ -19,6 +20,7 @@ const BEST_KEY = "hccdp_best_v1";
 
 const initialState = {
   status: "ready", // ready | active | finished
+  bank: "course", // course | exam
   mode: "quiz", // quiz | flashcard
   topic: "all",
   setIndex: 0,
@@ -42,7 +44,7 @@ function scoreOf(questions, selections) {
 function applyFinish(state) {
   const best = { ...state.best };
   if (state.mode === "quiz") {
-    const scopeKey = `quiz|${state.topic}|${state.setIndex}`;
+    const scopeKey = `quiz|${state.bank}|${state.topic}|${state.setIndex}`;
     const { percent } = scoreOf(state.questions, state.selections);
     const prev = best[scopeKey]?.percent ?? -1;
     best[scopeKey] = {
@@ -58,7 +60,16 @@ function reducer(state, action) {
     case "loadBest":
       return { ...state, best: action.payload || {} };
 
+    case "setBank": {
+      const bank = action.payload;
+      // Exam bank is flashcard-only; force the mode accordingly.
+      const mode = isBankFlashcardOnly(bank) ? "flashcard" : state.mode;
+      return { ...state, bank, mode, topic: "all", setIndex: 0 };
+    }
+
     case "setMode":
+      // Ignore quiz mode for flashcard-only banks.
+      if (action.payload === "quiz" && isBankFlashcardOnly(state.bank)) return state;
       return { ...state, mode: action.payload };
 
     case "setTopic":
@@ -68,7 +79,7 @@ function reducer(state, action) {
       return { ...state, setIndex: action.payload };
 
     case "start": {
-      const questions = buildSet(state.topic, state.setIndex);
+      const questions = buildSet(state.bank, state.topic, state.setIndex);
       if (questions.length === 0) return state;
       return {
         ...state,
@@ -124,7 +135,7 @@ function reducer(state, action) {
     }
 
     case "restart": {
-      const questions = buildSet(state.topic, state.setIndex);
+      const questions = buildSet(state.bank, state.topic, state.setIndex);
       return {
         ...state,
         status: "active",
@@ -148,6 +159,7 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const {
     status,
+    bank,
     mode,
     topic,
     setIndex,
@@ -192,8 +204,8 @@ export default function App() {
   const canAdvance =
     mode === "quiz" ? true : isRevealed; // flashcard requires a reveal first
 
-  const scopeKey = `quiz|${topic}|${setIndex}`;
-  const setLabel = setsForTopic(topic)[setIndex]?.label || "";
+  const scopeKey = `quiz|${bank}|${topic}|${setIndex}`;
+  const setLabel = setsForTopic(bank, topic)[setIndex]?.label || "";
 
   return (
     <div className="app">
@@ -201,6 +213,7 @@ export default function App() {
       <main className="main">
         {status === "ready" && (
           <StartScreen
+            bank={bank}
             mode={mode}
             topic={topic}
             setIndex={setIndex}
